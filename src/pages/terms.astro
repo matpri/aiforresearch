@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../config';
+import { breadcrumbs, graph } from '../lib/schema';
+
+const updated = '20 December 2026';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Terms of use', path: '/terms/' },
+];
+---
+<BaseLayout
+  title="Terms of use"
+  description="The rules for using aiforresearch.eu: AI-generated news, the free tools, third-party tools, the glossary, links and liability."
+  schema={graph(breadcrumbs(crumbs))}
+>
+  <PageHero title="Terms of use" lead={`Last updated: ${updated}`} crumbs={crumbs} />
+
+  <section class="section section--tight">
+    <div class="container--narrow prose">
+      <p>
+        These terms apply to everyone who uses aiforresearch.eu. The site is free, needs no account and is run by {SITE.owner.name} (see the <a href="/legal-notice/">legal notice</a>). By using the site you accept these terms. They do not limit any right you have under the consumer protection law of your country.
+      </p>
+
+      <h2>1. What the site offers</h2>
+      <p>
+        A weekly digest of AI news, pages describing free software tools, a glossary, and a description of proposal services that are not yet on sale. All of it is general information. None of it is legal, financial, funding or professional advice, and none of it is an offer to sell.
+      </p>
+
+      <h2>2. AI-generated news</h2>
+      <p>
+        The weekly digest is written by an AI model and published without human review, as explained on the <a href="/ai-transparency/">AI transparency page</a>. It can contain errors. The "try it in your research" lines are examples of possible uses, not tested instructions or claims about a product. Check the original source before you rely on a detail, cite it or make a decision based on it.
+      </p>
+
+      <h2>3. Tools made by AI for Research</h2>
+      <p>
+        The tools published by AI for Research, such as <a href="/tools/hire-your-research-assistant/">Hire your research assistant</a>, are free software under the MIT licence. As the licence says, they are provided "as is", without warranty of any kind. You run them on your own computer, with your own AI account and at your own cost for any AI usage. You are responsible for checking their output before you use it, and for respecting the copyright and licence terms of the documents you give them.
+      </p>
+
+      <h2>4. Tools made by others</h2>
+      <p>
+        Some tool pages and the weekly "trending skills" section describe software made by other people. They are listed because they may be useful, not because they were reviewed or tested. AI for Research did not write them, has not audited their code, is not affiliated with their authors and receives nothing for listing them. Each one has its own licence and terms.
+      </p>
+      <p>
+        Plugins, skills and MCP servers can run commands and read files on your computer with your permissions. Before you install one, read its code or README, check who maintains it, and install it only if you trust it. You use third-party tools at your own risk.
+      </p>
+
+      <h2>5. Links to other websites</h2>
+      <p>
+        The site links to news sources, GitHub repositories and other websites. Their owners are responsible for their content and their privacy practices. If a link leads to unlawful content, write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and it will be removed.
+      </p>
+
+      <h2>6. Reusing content from this site</h2>
+      <p>
+        You may quote short extracts with a link to the page they come from. For anything more, ask first. Trademarks named on the site belong to their owners; the site is independent and not endorsed by any of them.
+      </p>
+
+      <h2>7. Messages you send</h2>
+      <p>
+        Do not send confidential proposal text, personal data of other people or anything you are not allowed to share. How messages are handled is described in the <a href="/privacy/">privacy policy</a>.
+      </p>
+
+      <h2>8. Liability</h2>
+      <p>
+        The site is provided free of charge and with care, but without any guarantee that it is accurate, complete, available or free of errors. To the extent permitted by law, the operator is not liable for loss or damage arising from the use of the site, its content or the tools described on it. This does not exclude liability for intent or gross negligence, or any liability that cannot be excluded under applicable law.
+      </p>
+
+      <h2>9. Changes</h2>
+      <p>
+        These terms may change when the site changes, for example when the proposal services open. The date at the top shows the current version.
+      </p>
+
+      <h2>10. Applicable law</h2>
+      <p>
+        Italian law applies, without prejudice to mandatory consumer protection rules of your country of residence. Questions about these terms: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

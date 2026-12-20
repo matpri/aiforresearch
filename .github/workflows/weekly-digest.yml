@@ -32,6 +32,7 @@ jobs:
       - name: Write this week's issue with Claude Haiku
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/generate_news.py
 
       - uses: actions/setup-node@v4
@@ -48,7 +49,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/content/news
+          git add src/content/news scripts/data
           if git diff --cached --quiet; then
             echo "No new issue to publish."
             exit 0

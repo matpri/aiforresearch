@@ -1,0 +1,63 @@
+---
+// One run of hire-your-research-assistant, left to right in three rows.
+// Inline SVG, styled only by classes in global.css (CSP-safe, follows light/dark theme).
+interface Node { x: number; y: number; name: string; sub: string; kind: 'you' | 'work' | 'check' | 'out' }
+const C = [40, 288, 536];
+const R = [40, 176, 312];
+const nodes: Node[] = [
+  { x: C[0], y: R[0], name: 'Your brief', sub: 'topic, place, period', kind: 'you' },
+  { x: C[1], y: R[0], name: 'A few questions', sub: 'multiple choice', kind: 'work' },
+  { x: C[2], y: R[0], name: 'The plan', sub: 'you approve it first', kind: 'you' },
+  { x: C[0], y: R[1], name: 'Find and read', sub: 'web, PDFs or your folder', kind: 'work' },
+  { x: C[1], y: R[1], name: 'Evidence rows', sub: 'value + quoted passage', kind: 'work' },
+  { x: C[2], y: R[1], name: 'Script check', sub: 're-opens every source', kind: 'check' },
+  { x: C[0], y: R[2], name: 'Verifier agent', sub: 'reads every row again', kind: 'check' },
+  { x: C[1], y: R[2], name: 'Storyline', sub: 'from verified rows only', kind: 'work' },
+  { x: C[2], y: R[2], name: 'Workbook + report', sub: '.xlsx and .html files', kind: 'out' },
+];
+const W = 184;
+const H = 72;
+const boxClass = { you: 'dg-box', work: 'dg-box dg-box--work', check: 'dg-box dg-box--check', out: 'dg-box dg-box--out' };
+const legend = [
+  { x: 40, cls: 'dg-swatch--you', label: 'You decide' },
+  { x: 176, cls: 'dg-swatch--work', label: 'The assistant works' },
+  { x: 364, cls: 'dg-swatch--check', label: 'Checked twice' },
+  { x: 504, cls: 'dg-swatch--out', label: 'What you get' },
+];
+---
+<svg class="dg" viewBox="0 0 760 452" role="img" aria-labelledby="hyra-run-title hyra-run-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="hyra-run-title">One research run, step by step</title>
+  <desc id="hyra-run-desc">You write a brief, answer a few questions and approve a plan. The assistant finds sources and records evidence rows with quoted passages. A script and an independent verifier agent check every row, and only verified rows go into the storyline, the Excel workbook and the HTML report.</desc>
+  <defs>
+    <marker id="hyra-run-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="dg-arrowhead" d="M0 0L10 5L0 10z" />
+    </marker>
+  </defs>
+  <g>
+    {R.map((y) => (
+      <>
+        <path class="dg-arrow" d={`M224 ${y + 36}H286`} marker-end="url(#hyra-run-arrow)" />
+        <path class="dg-arrow" d={`M472 ${y + 36}H534`} marker-end="url(#hyra-run-arrow)" />
+      </>
+    ))}
+    <path class="dg-arrow" d="M628 112V136Q628 144 620 144H140Q132 144 132 152V174" marker-end="url(#hyra-run-arrow)" />
+    <path class="dg-arrow" d="M628 248V272Q628 280 620 280H140Q132 280 132 288V310" marker-end="url(#hyra-run-arrow)" />
+  </g>
+  <g>
+    {nodes.map((n) => (
+      <g>
+        <rect class={boxClass[n.kind]} x={n.x} y={n.y} width={W} height={H} rx="6" />
+        <text class={n.kind === 'out' ? 'dg-name dg-name--inv' : 'dg-name'} x={n.x + 16} y={n.y + 30}>{n.name}</text>
+        <text class={n.kind === 'out' ? 'dg-sub dg-sub--inv' : 'dg-sub'} x={n.x + 16} y={n.y + 52}>{n.sub}</text>
+      </g>
+    ))}
+  </g>
+  <g>
+    {legend.map((l) => (
+      <g>
+        <rect class={l.cls} x={l.x} y="412" width="16" height="16" rx="3" />
+        <text class="dg-label" x={l.x + 24} y="425">{l.label}</text>
+      </g>
+    ))}
+  </g>
+</svg>

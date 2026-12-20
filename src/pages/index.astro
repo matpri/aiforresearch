@@ -1,35 +1,56 @@
 ---
+import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
 import NewsCard from '../components/NewsCard.astro';
+import HyraRun from '../components/diagrams/HyraRun.astro';
 import { SITE } from '../config';
-import { getSortedNews } from '../lib/format';
+import { formatDate, getSortedNews } from '../lib/format';
+import { getTerms, getTools } from '../lib/collections';
 import { graph, organization, person, website } from '../lib/schema';
 import { FEED_COUNT } from '../lib/sources';
 
-const posts = (await getSortedNews()).slice(0, 3);
+const posts = await getSortedNews();
 const latest = posts[0];
+const recent = posts.slice(0, 4);
+let latestStories: { slug: string; text: string }[] = [];
+if (latest) {
+  const { headings } = await render(latest);
+  const start = headings.findIndex((h) => h.depth === 2 && /top stories/i.test(h.text));
+  const after = headings.slice(start + 1);
+  const end = after.findIndex((h) => h.depth === 2);
+  latestStories = (end === -1 ? after : after.slice(0, end))
+    .filter((h) => h.depth === 3)
+    .slice(0, 5)
+    .map((h) => ({ slug: h.slug, text: h.text.replace(/^\d+\.\s*/, '') }));
+}
+
+const tools = await getTools();
+const ourTool = tools.find((t) => t.data.byUs);
+const otherTools = tools.filter((t) => !t.data.byUs);
+const terms = await getTerms();
+const starterIds = ['skill', 'plugin', 'mcp-server', 'subagent', 'claude-code', 'context-window'];
+const starterTerms = starterIds.map((id) => terms.find((t) => t.id === id)).filter((t) => t !== undefined);
 
 const faqs = [
   {
     q: 'What is AI for Research?',
-    a: 'A free weekly digest of artificial intelligence news picked for people who do research: new models and tools, papers on AI for science, AI co-scientist systems, and EU rules and funding that affect research teams.',
+    a: 'A free website for people who do research. It publishes a weekly digest of AI news with simple examples of how to use each item, explains free AI tools for research, and keeps a glossary for beginners.',
   },
   {
     q: 'When is a new issue published?',
-    a: 'Every Monday morning, Central European Time. Each issue covers the previous seven days.',
+    a: 'Every Monday morning, Central European Time. Each issue covers the previous seven days and ends with the Claude Code skills that gained the most attention on GitHub that week.',
   },
   {
     q: 'Who writes the weekly digest?',
     a: `An AI model, Claude Haiku by Anthropic, selects and summarises the stories from a fixed list of public sources. The pipeline was designed by ${SITE.owner.name}, a senior researcher in energy modelling and AI. Issues are published without human review, and every story links to its original source.`,
   },
   {
-    q: 'Which sources does the digest use?',
-    a: `${FEED_COUNT} public feeds: AI labs such as OpenAI, Google DeepMind and Hugging Face, journals such as Nature, arXiv papers on AI for science, the European Commission, and specialist newsletters. The full list is on the AI transparency page.`,
+    q: 'What is the difference between a skill and a plugin?',
+    a: 'A skill is a set of written instructions, sometimes with scripts, that teaches Claude one kind of task. A plugin is a package you install that can contain one or more skills plus other parts such as subagents or MCP servers. The glossary explains both with examples.',
   },
   {
-    q: 'Do I need an account or a subscription?',
-    a: 'No. Every issue is free to read and there is nothing to sign up for. If you use a feed reader, you can follow the RSS feed.',
+    q: 'Are the tools free?',
+    a: 'Yes. The tools made by AI for Research are free and open source under the MIT licence. Tools made by others are listed for information and have their own licences.',
   },
   {
     q: 'Does this site use cookies or track me?',
@@ -37,7 +58,7 @@ const faqs = [
   },
   {
     q: 'When will the proposal services be available?',
-    a: 'Call analysis, first drafts and reviews of existing drafts are being prepared. They cannot be bought yet. Use the contact form if you want to hear when they open.',
+    a: 'Call analysis, first drafts and reviews of existing drafts are being prepared. They cannot be bought yet. Use the contact page if you want to hear when they open.',
   },
 ];
 
@@ -50,168 +71,167 @@ const schema = graph(website, organization, person, {
   })),
 });
 ---
-<BaseLayout title={SITE.name} description={SITE.description} schema={schema}>
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container hero__grid">
-      <div class="reveal">
-        <span class="badge badge--live">New issue every Monday</span>
-        <h1>The AI news that matters for <span class="accent">your research</span></h1>
-        <p class="hero__lead">
-          Each week we pick the AI releases, papers, tools and EU policy updates that are useful to scientists, and say in two lines what each one means for your work.
-        </p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href={latest ? `/news/${latest.id}/` : '/news/'}>
-            Read the latest issue <Icon name="arrow" />
-          </a>
-          <a class="btn btn--ghost" href="#sections">Explore the site</a>
-        </div>
-        <div class="hero__meta">
-          <span><Icon name="calendar" /> Published Mondays</span>
-          <span><Icon name="rss" /> {FEED_COUNT} curated sources</span>
-          <span><Icon name="lock" /> No cookies</span>
-        </div>
-      </div>
-
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hero-visual__ring"></div>
-        <div class="hero-visual__ring hero-visual__ring--inner"></div>
-        <span class="node node--1"></span>
-        <span class="node node--2"></span>
-        <span class="node node--3"></span>
-        <span class="node node--4"></span>
-        <div class="hero-visual__core">
-          <svg viewBox="70 70 390 250" xmlns="http://www.w3.org/2000/svg">
-            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <path class="b-left" stroke="#fff" stroke-width="15.75" d="M108.12,87.88H87.88V300.12H108.12" />
-              <path class="b-right" stroke="#fff" stroke-width="15.75" d="M423.88,87.88H444.12V300.12H423.88" />
-              <path class="ai-stroke" stroke="#4F8FFF" stroke-width="30" d="M165.5,254L227,134L288.5,254M366.5,134V254" />
-            </g>
-          </svg>
-        </div>
-        <a class="chip chip--1" href="/news/" tabindex="-1"><span class="chip__dot"></span>Weekly AI News</a>
-        <a class="chip chip--2" href="/news/" tabindex="-1"><span class="chip__dot"></span>AI co-scientists</a>
-        <a class="chip chip--3" href="/news/" tabindex="-1"><span class="chip__dot"></span>EU policy &amp; funding</a>
-        <a class="chip chip--4" href="/services/" tabindex="-1"><span class="chip__dot"></span>Proposal support</a>
-      </div>
+<BaseLayout title={`${SITE.name}: AI news, tools and a glossary for researchers`} description={SITE.description} schema={schema}>
+  <!-- 1. Opening: what the site is, the latest issue, the way in -->
+  <section class="container home-open">
+    <h1 class="home-open__title">AI news for researchers</h1>
+    <div class="home-open__context">
+      <p>Every Monday, the AI news that matters for scientists, in plain words, with an example of how to use each item in your own work.</p>
+      <p class="actions">
+        <a class="btn btn--primary" href={latest ? `/news/${latest.id}/` : '/news/'}>Read this week's issue</a>
+      </p>
     </div>
-  </section>
-
-  <!-- Sections -->
-  <section class="section section--tight" id="sections">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">What's here</p>
-        <h2>What you'll find here</h2>
-        <p>The digest is live now. Proposal support will follow once the legal side is settled.</p>
-      </div>
-      <div class="cards reveal-stagger" data-reveal>
-        <a class="card" href="/news/">
-          <div class="card__icon"><Icon name="news" /></div>
-          <h3>Weekly AI News</h3>
-          <p>A ten-minute read: new models, research tools and papers, each with a link to the original source.</p>
-          <div class="card__foot"><span class="card__link">Read the issues <Icon name="arrow" /></span><span class="badge badge--live">Live</span></div>
-        </a>
-        <a class="card" href="/news/">
-          <div class="card__icon"><Icon name="flask" /></div>
-          <h3>AI tools for science</h3>
-          <p>News on research agents and co-scientist systems, such as Google's AI co-scientist and Anthropic's Claude for Life Sciences, and on agent skills built for research work.</p>
-          <div class="card__foot"><span class="card__link">See the coverage <Icon name="arrow" /></span></div>
-        </a>
-        <a class="card" href="/news/">
-          <div class="card__icon"><Icon name="euro" /></div>
-          <h3>EU policy and funding</h3>
-          <p>AI Act deadlines, Horizon Europe calls on AI, and the rules on what you may do with research data.</p>
-          <div class="card__foot"><span class="card__link">Follow the updates <Icon name="arrow" /></span></div>
-        </a>
-        <a class="card" href="/services/">
-          <div class="card__icon"><Icon name="doc" /></div>
-          <h3>Proposal support</h3>
-          <p>Call analysis, a first draft of your proposal, or a review of the draft you already have.</p>
-          <div class="card__foot"><span class="card__link">Preview services <Icon name="arrow" /></span><span class="badge badge--muted">Coming soon</span></div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Latest issues -->
-  <section class="section section--alt">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Latest issues</p>
-        <h2>This week in AI for research</h2>
-        <p>Six to ten stories per issue, chosen for people who write papers, run experiments or apply for grants.</p>
-      </div>
-      {posts.length > 0 ? (
-        <div class="news-grid reveal-stagger" data-reveal>
-          {posts.map((post) => <NewsCard post={post} />)}
+    <ul class="home-open__index" aria-label="Sections">
+      <li><a href="/news/">Weekly news <span>{posts.length} {posts.length === 1 ? 'issue' : 'issues'}</span></a></li>
+      <li><a href="/tools/">Free tools <span>{tools.length}</span></a></li>
+      <li><a href="/glossary/">Glossary <span>{terms.length} terms</span></a></li>
+      <li><a href="/services/">Proposal services <span>soon</span></a></li>
+    </ul>
+    <div class="home-open__work">
+      {latest ? (
+        <div class="issue-panel">
+          <p class="issue-panel__meta">Issue {latest.data.issue}, <time datetime={latest.data.pubDate.toISOString()}>{formatDate(latest.data.pubDate)}</time></p>
+          <h2><a href={`/news/${latest.id}/`}>{latest.data.title}</a></h2>
+          {latestStories.length > 0 && (
+            <ol aria-label="Stories in this issue">
+              {latestStories.map((s) => <li><a href={`/news/${latest.id}/#${s.slug}`}>{s.text}</a></li>)}
+            </ol>
+          )}
+          <a class="text-link" href={`/news/${latest.id}/`}>Read the full issue</a>
         </div>
       ) : (
-        <div class="empty-state reveal">
-          <h3>The first issue arrives on Monday</h3>
-          <p>New issues are published every Monday morning. Add the RSS feed to your reader to get them as soon as they go live.</p>
-          <p><a class="btn btn--ghost" href="/rss.xml">Subscribe via RSS <Icon name="rss" /></a></p>
+        <div class="issue-panel">
+          <h2>The first issue arrives on Monday</h2>
+          <p>New issues go live every Monday morning. Follow the <a href="/rss.xml">RSS feed</a> to see them first.</p>
         </div>
-      )}
-      {posts.length > 0 && (
-        <p class="reveal section-more"><a class="btn btn--ghost" href="/news/">All issues <Icon name="arrow" /></a></p>
       )}
     </div>
   </section>
 
-  <!-- How it works -->
+  <!-- 2. Recent issues -->
   <section class="section">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow">How it's made</p>
-        <h2>An AI writes the digest, under fixed rules</h2>
-        <p>A small automated pipeline produces each issue in four steps.</p>
+        <h2>Recent issues</h2>
+        <p>Six to ten stories each week, chosen for people who write papers, analyse data or apply for grants. Every story links to its source.</p>
       </div>
-      <ol class="steps reveal-stagger" data-reveal>
-        <li class="step">
-          <h3>Collect</h3>
-          <p>On Monday a script reads {FEED_COUNT} public feeds: AI labs, Nature, arXiv, the European Commission and specialist newsletters.</p>
-        </li>
-        <li class="step">
-          <h3>Select</h3>
-          <p>Claude Haiku, a small and inexpensive model from Anthropic, picks the stories most relevant to researchers and summarises each one.</p>
-        </li>
-        <li class="step">
-          <h3>Check</h3>
-          <p>The script drops any story whose link did not come from the feeds, so the model cannot invent a source.</p>
-        </li>
-        <li class="step">
-          <h3>Publish</h3>
-          <p>The issue goes live labelled as AI-generated, with every source linked so you can read the original.</p>
-        </li>
-      </ol>
-      <p class="reveal section-more"><a href="/ai-transparency/">Read the full AI transparency note</a></p>
+      {recent.length > 0 && (
+        <ul class="issue-list reveal-stagger" data-reveal>
+          {recent.map((post) => <NewsCard post={post} />)}
+        </ul>
+      )}
+      <p class="section-more"><a class="text-link" href="/news/">All issues</a> <span class="muted">or follow the</span> <a href="/rss.xml">RSS feed</a></p>
     </div>
   </section>
 
-  <!-- Services teaser -->
-  <section class="section section--tight">
-    <div class="container">
-      <div class="cta-band reveal">
-        <span class="badge">Coming soon</span>
-        <h2>Help with your next research proposal</h2>
-        <p>Three services are in preparation: a preliminary analysis of a funding call, a first draft of your proposal, and a review of an existing draft. They are not on sale yet.</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="/services/">See the services <Icon name="arrow" /></a>
-          <a class="btn btn--ghost" href="/contact/?topic=services">Tell me when they open</a>
+  <!-- 3. Our tool, shown with its diagram -->
+  {ourTool && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Tools made here</h2>
+          <p>Free and open source. Each comes with a page that shows how it works and what you could use it for.</p>
+        </div>
+        <div class="tool-feature reveal">
+          <div>
+            <p class="tool-feature__kind muted">{ourTool.data.kind}, free</p>
+            <h3><a href={`/tools/${ourTool.id}/`}>{ourTool.data.name}</a></h3>
+            <p>{ourTool.data.summary}</p>
+            <p class="actions"><a class="btn btn--primary" href={`/tools/${ourTool.id}/`}>See how it works</a></p>
+          </div>
+          <figure class="figure">
+            <div class="figure__scroll"><HyraRun /></div>
+            <figcaption>One run: you decide in the white boxes, two checks happen in the blue ones.</figcaption>
+          </figure>
         </div>
       </div>
+    </section>
+  )}
+
+  <!-- 4. Tools by others -->
+  {otherTools.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Useful tools by others</h2>
+          <p>Open-source tools by other people that are worth knowing, each explained on its own page.</p>
+        </div>
+        <div class="tool-grid reveal-stagger" data-reveal>
+          {otherTools.map((t) => (
+            <article class="tool-card">
+              <p class="tool-card__kind">{t.data.kind}</p>
+              <h3><a href={`/tools/${t.id}/`}>{t.data.name}</a></h3>
+              <p>{t.data.summary}</p>
+              <p class="tool-card__by muted">By {t.data.author}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 5. Glossary -->
+  <section class="section">
+    <div class="container term-group">
+      <div class="reveal">
+        <h2>New to AI assistants?</h2>
+        <p>Start here. These six words come up in almost every tool and every issue. The <a href="/glossary/">glossary</a> has {terms.length} of them, each with an example from research.</p>
+      </div>
+      <ul class="term-list reveal-stagger" data-reveal>
+        {starterTerms.map((t) => (
+          <li><a href={`/glossary/${t.id}/`}><strong>{t.data.term}</strong><span>{t.data.short}</span></a></li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <!-- FAQ -->
+  <!-- 6. How the digest is made -->
   <section class="section">
-    <div class="container--narrow">
-      <div class="section-head section-head--center reveal">
-        <p class="eyebrow">FAQ</p>
-        <h2>Questions people ask</h2>
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>How the digest is made</h2>
+        <p>An AI model writes each issue under fixed rules. The <a href="/ai-transparency/">AI transparency page</a> has the details and the full list of sources.</p>
       </div>
-      <div class="faq reveal-stagger" data-reveal>
+      <ol class="steps reveal-stagger" data-reveal>
+        <li>
+          <h3>Collect</h3>
+          <p>On Monday a script reads {FEED_COUNT} public sources, from AI labs and Nature to arXiv and the European Commission, plus GitHub for trending skills.</p>
+        </li>
+        <li>
+          <h3>Select</h3>
+          <p>Claude Haiku, a small model from Anthropic, picks the stories that matter for researchers and explains each one simply.</p>
+        </li>
+        <li>
+          <h3>Check</h3>
+          <p>The script drops any story whose link did not come from the sources, so the model cannot invent one.</p>
+        </li>
+        <li>
+          <h3>Publish</h3>
+          <p>The issue goes live labelled as written by AI, with every source linked.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. Services -->
+  <section class="section">
+    <div class="container band reveal">
+      <div>
+        <h2>Help with research proposals, coming soon</h2>
+        <p>Three services are in preparation: an analysis of a funding call, a first draft of your proposal, and a review of a draft you already have. They are not on sale yet.</p>
+      </div>
+      <p class="actions">
+        <a class="btn" href="/services/">See the services</a>
+        <a class="text-link" href="/contact/?topic=services">Tell me when they open</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section class="section">
+    <div class="container faq-wrap">
+      <h2 class="reveal">Questions people ask</h2>
+      <div class="faq">
         {faqs.map((f) => (
           <details>
             <summary>{f.q}</summary>

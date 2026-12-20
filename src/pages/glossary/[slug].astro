@@ -1,0 +1,86 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getTerms, getTools } from '../../lib/collections';
+import { formatDate } from '../../lib/format';
+import { abs, breadcrumbs, graph, organization, organizationId } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const terms = await getTerms();
+  return terms.map((term) => ({ params: { slug: term.id }, props: { term } }));
+}
+
+const { term } = Astro.props;
+const { Content } = await render(term);
+const d = term.data;
+const all = await getTerms();
+const related = d.related.map((id) => all.find((t) => t.id === id)).filter((t) => t !== undefined);
+const tools = (await getTools()).filter((t) => d.tools.includes(t.id) || t.data.glossary.includes(term.id));
+const url = abs(`/glossary/${term.id}/`);
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Glossary', path: '/glossary/' },
+  { name: d.term, path: `/glossary/${term.id}/` },
+];
+const schema = graph(
+  organization,
+  {
+    '@type': 'DefinedTerm',
+    '@id': `${url}#term`,
+    name: d.term,
+    description: d.short,
+    url,
+    inDefinedTermSet: { '@id': abs('/glossary/#set') },
+  },
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: `What is ${d.term.toLowerCase().startsWith('a ') ? d.term : `${/^[aeiou]/i.test(d.term) ? 'an' : 'a'} ${d.term}`}?`,
+    description: d.short,
+    url,
+    dateModified: d.updated.toISOString(),
+    inLanguage: 'en',
+    author: { '@id': organizationId },
+    publisher: { '@id': organizationId },
+    about: { '@id': `${url}#term` },
+  },
+  breadcrumbs(crumbs),
+);
+---
+<BaseLayout title={`${d.term}: meaning and examples for researchers`} description={d.short} schema={schema}>
+  <article>
+    <header class="article-head">
+      <div class="container--narrow">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li><a href="/glossary/">Glossary</a></li>
+            <li aria-current="page">{d.term}</li>
+          </ol>
+        </nav>
+        <p class="muted">Glossary, {d.category}</p>
+        <h1>{d.term}</h1>
+        <p class="term-short">{d.short}</p>
+      </div>
+    </header>
+    <div class="container--narrow">
+      <div class="prose">
+        <Content />
+      </div>
+
+      {tools.length > 0 && (
+        <nav class="related" aria-label="Tools that use this">
+          <h2>Tools on this site that use it</h2>
+          <ul>{tools.map((t) => <li><a href={`/tools/${t.id}/`}>{t.data.name}</a></li>)}</ul>
+        </nav>
+      )}
+      {related.length > 0 && (
+        <nav class="related" aria-label="Related terms">
+          <h2>Related terms</h2>
+          <ul>{related.map((t) => <li><a href={`/glossary/${t.id}/`}>{t.data.term}</a></li>)}</ul>
+        </nav>
+      )}
+      <p class="section-more muted">Updated <time datetime={d.updated.toISOString()}>{formatDate(d.updated)}</time>. <a href="/glossary/">All terms</a></p>
+    </div>
+  </article>
+</BaseLayout>

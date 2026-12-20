@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import { SITE } from '../config';
 import { breadcrumbs, graph } from '../lib/schema';
 
-const updated = '21 November 2026';
+const updated = '20 December 2026';
 const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'Privacy policy', path: '/privacy/' },
@@ -17,7 +17,7 @@ const form = Boolean(SITE.web3formsKey);
   description="How aiforresearch.eu handles personal data under the GDPR: no cookies, minimal server logs, cookieless statistics and a contact form."
   schema={graph(breadcrumbs(crumbs))}
 >
-  <PageHero eyebrow="Legal" title="Privacy policy" lead={`Last updated: ${updated}`} crumbs={crumbs} />
+  <PageHero title="Privacy policy" lead={`Last updated: ${updated}`} crumbs={crumbs} />
 
   <section class="section section--tight">
     <div class="container--narrow prose">
@@ -80,12 +80,12 @@ const form = Boolean(SITE.web3formsKey);
 
       <h2>5. Cookies and similar technologies</h2>
       <p>
-        The site uses no cookies, no local storage and no tracking pixels, so no cookie banner is needed. Links to other websites (for example the sources quoted in the digest) take you to sites with their own privacy policies.
+        The site uses no cookies, no local storage and no tracking pixels, so no cookie banner is needed. Links to other websites (for example the sources quoted in the digest, or the GitHub pages of the tools) take you to sites with their own privacy policies. The site embeds no content from other websites, so nothing is loaded from GitHub or any other third party until you click a link.
       </p>
 
       <h2>6. AI-generated content</h2>
       <p>
-        The weekly digest is written by an AI model from public news feeds. No personal data of visitors is sent to the AI model, and the site makes no automated decisions about you within the meaning of Art. 22 GDPR. See the <a href="/ai-transparency/">AI transparency page</a>.
+        The weekly digest is written by an AI model from public news feeds. No personal data of visitors is sent to the AI model. To find trending Claude Code skills, the generator also reads public repository data (name, description, star count, README) from the GitHub API; this concerns software projects, not visitors. The site makes no automated decisions about you within the meaning of Art. 22 GDPR. See the <a href="/ai-transparency/">AI transparency page</a>.
       </p>
 
       <h2>7. Who receives your data</h2>

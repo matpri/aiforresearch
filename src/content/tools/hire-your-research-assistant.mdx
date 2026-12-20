@@ -1,0 +1,98 @@
+---
+name: "Hire your research assistant"
+summary: "Give it a topic. It returns an Excel workbook where every number and every finding has its source and the exact passage it came from, checked twice."
+description: "A free Claude Code plugin for data collection and literature reviews: every number comes with its source and the quoted passage, checked by a script and a second agent."
+kind: "Claude Code plugin"
+byUs: true
+author: "AI for Research (Matteo Prina)"
+authorUrl: "https://github.com/matpri"
+repo: "https://github.com/matpri/hire-your-research-assistant"
+license: "MIT"
+install:
+  - "/plugin marketplace add matpri/hire-your-research-assistant"
+  - "/plugin install hire-your-research-assistant@hire-your-research-assistant"
+glossary: ["plugin", "skill", "subagent", "claude-code", "plugin-marketplace", "hallucination", "slash-command"]
+order: 1
+updated: 2026-12-20
+---
+import HyraRun from '../../components/diagrams/HyraRun.astro';
+import HyraInside from '../../components/diagrams/HyraInside.astro';
+import HyraModes from '../../components/diagrams/HyraModes.astro';
+
+## The problem it solves
+
+You ask an AI assistant for the installed battery capacity in Italy, year by year. It answers fast and with confidence. Then you try to cite the numbers and cannot find where half of them came from. Some were read from the wrong table, a few were never in any source. This is called a [hallucination](/glossary/hallucination/), and it is the reason most researchers do not trust AI with numbers.
+
+Hire your research assistant takes a different route. It is allowed to write a number only if it can show the sentence the number came from. A script and a second, independent agent then check every row before you see it.
+
+## What you get
+
+Two files:
+
+- **An Excel workbook.** One row per number or finding, with the source, the link, the page and the exact passage it was copied from. Extra sheets list the sources, the places where sources disagree, every search it ran, and the papers it could read only as abstracts.
+- **An HTML report.** A short storyline of what was found, built only from rows that passed both checks, with simple charts.
+
+You can open the workbook, filter it, and click through to every source. Nothing in the report rests on a number you cannot trace.
+
+## How one run works
+
+<figure class="figure">
+  <div class="figure__scroll"><HyraRun /></div>
+  <figcaption>White boxes are your decisions, grey boxes are the assistant's work, blue boxes are the two checks.</figcaption>
+</figure>
+
+1. **You write a brief.** One or two sentences: the topic, and if you can, the place, the period and the exact quantity you want.
+2. **It asks a few questions.** Multiple choice, so you only click. For example: "capacity in MW or in MWh?"
+3. **It shows a plan and waits.** Sub-questions, definitions, which sources it will try. Nothing is searched until you approve.
+4. **It finds and reads sources** and writes evidence rows. A row is refused unless its quoted passage appears, character for character, in the source text, and unless the number is written in that passage.
+5. **A script opens every source again** and repeats the test. A changed digit fails.
+6. **A separate verifier agent reads every row.** It has not seen the research. It gets one row and the passage around it and answers: is the value read correctly, does the passage support it, is it relevant?
+7. **Only verified rows reach the report.** Failed rows stay in the workbook, marked, with the reason, so you can see what went wrong.
+
+## Two ways to use it, or both
+
+<figure class="figure">
+  <div class="figure__scroll"><HyraModes /></div>
+  <figcaption>The first question decides where the sources come from. The checks and the outputs are the same either way.</figcaption>
+</figure>
+
+**Search the web** when the numbers are published openly: statistical offices, grid operators, regulators, agencies. The assistant looks for the body that produced the number, not an article that repeats it. Papers behind a paywall are read only as abstracts, marked as such and listed under "To obtain".
+
+**Point it at a folder** when you are preparing a literature review. Put the full-text PDFs of your papers in one folder. The assistant reads each one in full and records the method, the sample, the main result and the limits the authors name, each with its passage. Use papers you are entitled to read, such as your institution's subscriptions or open-access versions.
+
+**Both** reads your folder first and then searches for what is missing.
+
+## Three things you could ask it
+
+These are example briefs. Each one starts with the [slash command](/glossary/slash-command/), or you can simply describe the task and [Claude Code](/glossary/claude-code/) picks the skill up on its own.
+
+**Data for a paper's introduction.** "Collect the installed battery storage capacity in Italy year by year, both power (MW) and energy (MWh). Search the web, primary sources first." On its first real run this brief gave 158 rows from 10 sources, with 13 disagreements between sources explained.
+
+**A comparison table for a review.** "From the papers in ./papers/energy-communities, record for each study the method, the time resolution, the case study and the main result." You get one row per study that you can filter by method, which is most of the work of a comparison table.
+
+**Checking a figure before you cite it.** "Find the levelised cost of hydrogen from electrolysis in the EU, 2020 to 2025, with the assumptions behind each value." Different values for the same quantity are placed side by side with the likely reason, so you can see which one fits your case.
+
+## What is inside
+
+<figure class="figure">
+  <div class="figure__scroll"><HyraInside /></div>
+  <figcaption>A plugin is the box. This one holds a skill and a subagent.</figcaption>
+</figure>
+
+It is a [plugin](/glossary/plugin/) for [Claude Code](/glossary/claude-code/). The plugin contains a [skill](/glossary/skill/), the written workflow plus Python scripts that do the checking and build the files, and a [subagent](/glossary/subagent/), the independent verifier. The scripts are the only thing allowed to write the research file, which is why the rules hold even when the model would rather skip them.
+
+## How to install it
+
+You need [Claude Code](/glossary/claude-code/) and Python 3.9 or later. Inside Claude Code, type the two commands in the box on this page: the first adds the [marketplace](/glossary/plugin-marketplace/), the second installs the plugin. Restart Claude Code afterwards. The assistant installs the two Python packages it needs (`openpyxl` and `pymupdf`) the first time you use it.
+
+Then start it with:
+
+```
+/hire-your-research-assistant:hire-your-research-assistant <your brief>
+```
+
+## What it cannot do
+
+It cannot judge whether a source is right, only whether the number was read correctly from it. It cannot read numbers off a chart without data labels, scanned PDFs without OCR, or pages that need a login. When it hits one of these, it says so in the report instead of guessing.
+
+The idea of a receipt for every number comes from [hire-your-mck](/tools/hire-your-mck/), a plugin that does the same for slide decks. The two share no code.

@@ -1,0 +1,34 @@
+---
+// What the hire-your-research-assistant plugin contains (nested view).
+const parts = [
+  { x: 60, name: 'SKILL.md', lines: ['the workflow,', 'step by step'] },
+  { x: 204, name: 'references', lines: ['rules, briefs,', 'search advice'] },
+  { x: 348, name: 'scripts', lines: ['check passages,', 'build the files'] },
+];
+---
+<svg class="dg" viewBox="0 0 760 312" role="img" aria-labelledby="hyra-inside-title hyra-inside-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="hyra-inside-title">What is inside the plugin</title>
+  <desc id="hyra-inside-desc">The plugin is the package you install. It holds one skill, made of the SKILL.md workflow, reference notes and Python scripts, and one subagent, the evidence verifier, which sees only one row and its source passage at a time.</desc>
+  <rect class="dg-box dg-box--frame" x="20" y="20" width="720" height="272" rx="8" />
+  <text class="dg-name" x="40" y="52">Plugin: hire-your-research-assistant</text>
+  <text class="dg-sub" x="40" y="72">the package you install from its marketplace</text>
+
+  <rect class="dg-box dg-box--group" x="40" y="96" width="456" height="176" rx="6" />
+  <text class="dg-name" x="60" y="126">Skill</text>
+  <text class="dg-sub" x="60" y="146">loaded when your request matches it</text>
+  {parts.map((p) => (
+    <g>
+      <rect class="dg-box" x={p.x} y="168" width="128" height="84" rx="6" />
+      <text class="dg-name" x={p.x + 14} y="194">{p.name}</text>
+      <text class="dg-sub" x={p.x + 14} y="216">{p.lines[0]}</text>
+      <text class="dg-sub" x={p.x + 14} y="234">{p.lines[1]}</text>
+    </g>
+  ))}
+
+  <rect class="dg-box dg-box--check" x="516" y="96" width="204" height="176" rx="6" />
+  <text class="dg-name" x="536" y="126">Verifier subagent</text>
+  <text class="dg-sub" x="536" y="146">evidence-verifier</text>
+  <text class="dg-sub" x="536" y="194">Sees one row and its</text>
+  <text class="dg-sub" x="536" y="214">source passage, nothing</text>
+  <text class="dg-sub" x="536" y="234">else, and gives a verdict</text>
+</svg>

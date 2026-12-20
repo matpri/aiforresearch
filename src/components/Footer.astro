@@ -8,36 +8,39 @@ const year = new Date().getFullYear();
     <div class="footer-grid">
       <div class="footer-brand">
         <Logo title="AI for Research" />
-        <p>A weekly round-up of the AI news that affects how research gets done, plus support for research proposals (coming soon).</p>
+        <p>A weekly digest of AI news for researchers, free tools, and a glossary for people new to AI assistants.</p>
       </div>
       <div>
         <h2>Read</h2>
         <ul>
-          <li><a href="/news/">Weekly AI News</a></li>
+          <li><a href="/news/">Weekly news</a></li>
+          <li><a href="/tools/">Tools</a></li>
+          <li><a href="/glossary/">Glossary</a></li>
           <li><a href="/rss.xml">RSS feed</a></li>
-          <li><a href="/ai-transparency/">How the digest is made</a></li>
         </ul>
       </div>
       <div>
-        <h2>Site</h2>
+        <h2>About</h2>
         <ul>
+          <li><a href="/about/">Who runs the site</a></li>
           <li><a href="/services/">Services</a></li>
-          <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
+          <li><a href="/ai-transparency/">How the digest is made</a></li>
         </ul>
       </div>
       <div>
         <h2>Legal</h2>
         <ul>
-          <li><a href="/privacy/">Privacy policy</a></li>
           <li><a href="/legal-notice/">Legal notice</a></li>
+          <li><a href="/terms/">Terms of use</a></li>
+          <li><a href="/privacy/">Privacy policy</a></li>
           <li><a href="/ai-transparency/">AI transparency</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© {year} {SITE.owner.name} · {SITE.name} · {SITE.owner.city}, {SITE.owner.country}</span>
-      <span>No cookies, no ad trackers · <a href={`mailto:${SITE.email}`}>{SITE.email}</a></span>
+      <p>© {year} {SITE.owner.name}, {SITE.owner.city}, {SITE.owner.country}. No cookies, no ad trackers. <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <p>Claude and Claude Code are trademarks of Anthropic. GitHub is a trademark of GitHub, Inc. This site is independent and not affiliated with or endorsed by them.</p>
     </div>
   </div>
 </footer>

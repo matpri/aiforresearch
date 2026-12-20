@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { getTerms, TERM_CATEGORIES } from '../../lib/collections';
+import { abs, breadcrumbs, graph } from '../../lib/schema';
+
+const terms = await getTerms();
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Glossary', path: '/glossary/' },
+];
+const schema = graph(
+  {
+    '@type': 'DefinedTermSet',
+    '@id': abs('/glossary/#set'),
+    name: 'AI for Research glossary',
+    description: 'Plain-language definitions of AI terms for researchers: skills, plugins, MCP servers, agents, tokens and more.',
+    url: abs('/glossary/'),
+    hasDefinedTerm: terms.map((t) => ({
+      '@type': 'DefinedTerm',
+      '@id': abs(`/glossary/${t.id}/#term`),
+      name: t.data.term,
+      description: t.data.short,
+      url: abs(`/glossary/${t.id}/`),
+    })),
+  },
+  breadcrumbs(crumbs),
+);
+---
+<BaseLayout
+  title="AI glossary for researchers: skills, plugins, MCP and more"
+  description="What is a Claude skill, a plugin, an MCP server or a subagent? Plain-language definitions for researchers new to AI assistants, with examples and the differences between them."
+  schema={schema}
+>
+  <PageHero
+    title="Glossary for beginners"
+    lead={`${terms.length} terms you meet when you start using AI assistants for research, each explained in plain words with an example. Start with skill and plugin: they are the two that cause most confusion.`}
+    crumbs={crumbs}
+  >
+    <p class="actions">
+      <a class="btn btn--primary" href="/glossary/skill/">What is a skill?</a>
+      <a class="btn" href="/glossary/plugin/">What is a plugin?</a>
+    </p>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container term-groups">
+      {TERM_CATEGORIES.map((cat) => (
+        <section class="term-group reveal" aria-labelledby={`cat-${cat.name.replace(/\W+/g, '-').toLowerCase()}`}>
+          <div>
+            <h2 id={`cat-${cat.name.replace(/\W+/g, '-').toLowerCase()}`}>{cat.name}</h2>
+            <p>{cat.intro}</p>
+          </div>
+          <ul class="term-list">
+            {terms.filter((t) => t.data.category === cat.name).map((t) => (
+              <li><a href={`/glossary/${t.id}/`}><strong>{t.data.term}</strong><span>{t.data.short}</span></a></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

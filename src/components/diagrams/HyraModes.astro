@@ -1,0 +1,38 @@
+---
+// The first question decides where sources come from; everything after it is the same.
+const branches = [
+  { y: 22, name: 'Search the web', sub: 'it finds open sources itself' },
+  { y: 114, name: 'A folder of your papers', sub: 'you supply them, read in full' },
+  { y: 206, name: 'Both', sub: 'your folder first, then the web' },
+];
+---
+<svg class="dg" viewBox="0 0 760 300" role="img" aria-labelledby="hyra-modes-title hyra-modes-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="hyra-modes-title">Two ways to use it, or both</title>
+  <desc id="hyra-modes-desc">The assistant first asks where to look: the web, a folder of your own documents, or both. Whichever you choose, the evidence rows, the two checks and the two output files are the same.</desc>
+  <defs>
+    <marker id="hyra-modes-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="dg-arrowhead" d="M0 0L10 5L0 10z" />
+    </marker>
+  </defs>
+  <g>
+    <path class="dg-arrow" d="M196 131H228Q236 131 236 123V66Q236 58 244 58H274" marker-end="url(#hyra-modes-arrow)" />
+    <path class="dg-arrow" d="M196 150H274" marker-end="url(#hyra-modes-arrow)" />
+    <path class="dg-arrow" d="M196 169H228Q236 169 236 177V234Q236 242 244 242H274" marker-end="url(#hyra-modes-arrow)" />
+    <path class="dg-arrow" d="M524 58H556Q564 58 564 66V123Q564 131 572 131H602" marker-end="url(#hyra-modes-arrow)" />
+    <path class="dg-arrow" d="M524 150H602" marker-end="url(#hyra-modes-arrow)" />
+    <path class="dg-arrow" d="M524 242H556Q564 242 564 234V177Q564 169 572 169H602" marker-end="url(#hyra-modes-arrow)" />
+  </g>
+  <rect class="dg-box" x="20" y="112" width="176" height="76" rx="6" />
+  <text class="dg-name" x="36" y="144">Where to look?</text>
+  <text class="dg-sub" x="36" y="166">its first question</text>
+  {branches.map((b) => (
+    <g>
+      <rect class="dg-box dg-box--work" x="276" y={b.y} width="248" height="72" rx="6" />
+      <text class="dg-name" x="292" y={b.y + 30}>{b.name}</text>
+      <text class="dg-sub" x="292" y={b.y + 52}>{b.sub}</text>
+    </g>
+  ))}
+  <rect class="dg-box dg-box--check" x="604" y="112" width="136" height="76" rx="6" />
+  <text class="dg-name" x="620" y="144">Same checks</text>
+  <text class="dg-sub" x="620" y="166">same two files</text>
+</svg>

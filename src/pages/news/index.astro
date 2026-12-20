@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import NewsCard from '../../components/NewsCard.astro';
-import Icon from '../../components/Icon.astro';
 import { getSortedNews } from '../../lib/format';
 import { abs, breadcrumbs, graph, organizationId } from '../../lib/schema';
 import { FEED_COUNT } from '../../lib/sources';
@@ -40,23 +39,22 @@ const schema = graph(
   schema={schema}
 >
   <PageHero
-    eyebrow="Weekly AI News"
     title="AI news for people who do research"
-    lead={`One issue every Monday, built from ${FEED_COUNT} public sources. Each story says what happened and what it means for your work, with a link to the original.`}
+    lead={`One issue every Monday, built from ${FEED_COUNT} public sources. Each story says what happened in plain words and gives an example of how you could use it in your research. Every issue ends with the Claude Code skills trending on GitHub that week.`}
     crumbs={crumbs}
   >
-    <div class="hero__actions">
-      <a class="btn btn--ghost" href="/rss.xml"><Icon name="rss" /> RSS feed</a>
-      <a class="btn btn--ghost" href="/ai-transparency/"><Icon name="info" /> How it's made</a>
-    </div>
+    <p class="actions">
+      <a class="btn" href="/rss.xml">RSS feed</a>
+      <a class="text-link" href="/ai-transparency/">How the digest is made</a>
+    </p>
   </PageHero>
 
   <section class="section section--tight">
     <div class="container">
       {posts.length > 0 ? (
-        <div class="news-grid reveal-stagger" data-reveal>
+        <ul class="issue-list reveal-stagger" data-reveal>
           {posts.map((post) => <NewsCard post={post} headingLevel="h2" />)}
-        </div>
+        </ul>
       ) : (
         <div class="empty-state">
           <h2>The first issue arrives on Monday</h2>

@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import Icon from '../components/Icon.astro';
 import { SITE } from '../config';
 import { abs, breadcrumbs, graph, organization, person, personId } from '../lib/schema';
 
@@ -29,9 +28,8 @@ const schema = graph(
   schema={schema}
 >
   <PageHero
-    eyebrow="About"
     title="Who runs AI for Research"
-    lead="A weekly AI digest and, soon, proposal support, run by a researcher working in energy modelling and artificial intelligence."
+    lead="A weekly AI digest, free research tools and a glossary, run by a researcher working in energy modelling and artificial intelligence."
     crumbs={crumbs}
   />
 
@@ -42,7 +40,7 @@ const schema = graph(
         <h2>{SITE.owner.name}</h2>
         <p>{SITE.owner.jobTitle}</p>
         <p>{SITE.owner.city}, {SITE.owner.country}</p>
-        <p><a class="btn btn--ghost" href={SITE.owner.url} rel="me noopener">matteoprina.com <Icon name="arrow" /></a></p>
+        <p><a href={SITE.owner.url} rel="me noopener">matteoprina.com</a></p>
       </aside>
 
       <div class="prose reveal">
@@ -56,6 +54,10 @@ const schema = graph(
         </p>
         <p>
           The <a href="/news/">weekly digest</a> comes out every Monday. Each story links to its original source and says in a sentence or two why a researcher might care.
+        </p>
+
+        <p>
+          The <a href="/tools/">tools section</a> lists free plugins for Claude Code. <a href="/tools/hire-your-research-assistant/">Hire your research assistant</a> is made here; other tools are made by other people and listed because they are useful. The <a href="/glossary/">glossary</a> explains the terms for people who are new to AI assistants.
         </p>
 
         <h2>How the digest is written</h2>

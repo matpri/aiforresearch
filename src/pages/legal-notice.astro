@@ -11,10 +11,10 @@ const crumbs = [
 ---
 <BaseLayout
   title="Legal notice"
-  description="Who operates aiforresearch.eu, terms of use, liability for AI-generated content, and copyright."
+  description="Who operates aiforresearch.eu, contact details, liability, trademarks and copyright."
   schema={graph(breadcrumbs(crumbs))}
 >
-  <PageHero eyebrow="Legal" title="Legal notice" lead="Information on the operator of this website (Legislative Decree 70/2003 and Directive 2000/31/EC)." crumbs={crumbs} />
+  <PageHero title="Legal notice" lead="Information on the operator of this website (Legislative Decree 70/2003 and Directive 2000/31/EC)." crumbs={crumbs} />
 
   <section class="section section--tight">
     <div class="container--narrow prose">
@@ -26,7 +26,7 @@ const crumbs = [
         Website: <a href={SITE.url}>aiforresearch.eu</a>
       </p>
       <p>
-        The site is run by a private individual and currently sells no goods or services. The services described on the <a href="/services/">services page</a> are not offered for sale, and nothing on the site is a contractual offer.
+        The site is run by a private individual as a non-commercial project. It carries no advertising and currently sells no goods or services. The services described on the <a href="/services/">services page</a> are not offered for sale, and nothing on the site is a contractual offer.
       </p>
 
       <h2>AI-generated content</h2>
@@ -44,9 +44,22 @@ const crumbs = [
         The digest links to third-party websites. Their operators are solely responsible for their content. The linked pages were not checked for unlawful content at the time of publication beyond their presence in public news feeds. If you find a link to unlawful content, please let us know and it will be removed.
       </p>
 
+      <h2>Tools</h2>
+      <p>
+        The tools made by AI for Research are free software under the MIT licence and are provided "as is", without warranty. Tools made by others are listed for information only; they were not written, audited or maintained by the operator. The <a href="/terms/">terms of use</a> give the details.
+      </p>
+
       <h2>Copyright</h2>
       <p>
-        The design, logo and original texts of this site belong to {SITE.owner.name}. You may quote short extracts of the digest with a link to the source page. Headlines and quoted titles of third-party articles belong to their publishers. Product names such as Claude, Gemini or ChatGPT are trademarks of their respective owners.
+        The design, logo and original texts of this site belong to {SITE.owner.name}. You may quote short extracts with a link to the source page. Headlines and quoted titles of third-party articles belong to their publishers. Descriptions of third-party tools are written for this site; the tools themselves belong to their authors.
+      </p>
+
+      <h2>Trademarks and independence</h2>
+      <p>
+        AI for Research is an independent website. It is not affiliated with, sponsored or endorsed by Anthropic, Google, OpenAI, Microsoft, GitHub or any other company or institution named on the site. Claude and Claude Code are trademarks of Anthropic PBC. GitHub is a trademark of GitHub, Inc. Gemini is a trademark of Google LLC. ChatGPT is a trademark of OpenAI. Other names are trademarks of their respective owners and are used only to identify their products.
+      </p>
+      <p>
+        The site receives no payment, commission or free product for mentioning a model, tool or company. If that ever changes, the mention will be marked as sponsored.
       </p>
 
       <h2>Applicable law</h2>

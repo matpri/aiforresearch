@@ -1,0 +1,104 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getTerms, getTools } from '../../lib/collections';
+import { formatDate } from '../../lib/format';
+import { abs, breadcrumbs, graph, organization, organizationId } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const tools = await getTools();
+  return tools.map((tool) => ({ params: { slug: tool.id }, props: { tool } }));
+}
+
+const { tool } = Astro.props;
+const { Content } = await render(tool);
+const d = tool.data;
+const url = abs(`/tools/${tool.id}/`);
+const terms = (await getTerms()).filter((t) => d.glossary.includes(t.id));
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Tools', path: '/tools/' },
+  { name: d.name, path: `/tools/${tool.id}/` },
+];
+const schema = graph(
+  organization,
+  {
+    '@type': 'SoftwareApplication',
+    '@id': `${url}#software`,
+    name: d.name,
+    description: d.summary,
+    url,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Windows, macOS, Linux',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    license: d.license === 'MIT' ? 'https://opensource.org/license/mit' : undefined,
+    codeRepository: d.repo,
+    author: d.byUs ? { '@id': organizationId } : { '@type': 'Person', name: d.author, url: d.authorUrl },
+  },
+  {
+    '@type': 'TechArticle',
+    '@id': `${url}#article`,
+    headline: `${d.name}: what it does and how to use it`,
+    description: d.description,
+    url,
+    dateModified: d.updated.toISOString(),
+    inLanguage: 'en',
+    about: { '@id': `${url}#software` },
+    author: { '@id': organizationId },
+    publisher: { '@id': organizationId },
+  },
+  breadcrumbs(crumbs),
+);
+---
+<BaseLayout title={`${d.name}: ${d.kind.toLowerCase()} for researchers`} description={d.description} schema={schema}>
+  <article>
+    <header class="article-head">
+      <div class="container--narrow">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li><a href="/tools/">Tools</a></li>
+            <li aria-current="page">{d.name}</li>
+          </ol>
+        </nav>
+        <p class="muted">{d.kind}{d.byUs ? ', made by AI for Research' : `, made by ${d.author}`}</p>
+        <h1>{d.name}</h1>
+        <p class="article-head__lead">{d.summary}</p>
+        <dl class="facts">
+          <dt>What it is</dt><dd>A <a href={d.kind.includes('plugin') ? '/glossary/plugin/' : '/glossary/skill/'}>{d.kind.toLowerCase()}</a>. It adds this task to <a href="/glossary/claude-code/">Claude Code</a>.</dd>
+          <dt>Made by</dt><dd><a href={d.authorUrl} rel="noopener">{d.author}</a></dd>
+          <dt>Price</dt><dd>Free, open source ({d.license} licence)</dd>
+          <dt>Code</dt><dd><a href={d.repo} rel="noopener">{d.repo.replace('https://', '')}</a></dd>
+          {d.install.length > 0 && (
+            <>
+              <dt>Install</dt>
+              <dd><pre><code>{d.install.join('\n')}</code></pre></dd>
+            </>
+          )}
+          <dt>Page updated</dt><dd><time datetime={d.updated.toISOString()}>{formatDate(d.updated)}</time></dd>
+        </dl>
+      </div>
+    </header>
+
+    <div class="container--narrow">
+      {!d.byUs && (
+        <aside class="notice" aria-label="Third-party tool">
+          <div>
+            <p><strong>Made by someone else.</strong> This tool is listed for information. AI for Research did not write it, has not audited its code and is not affiliated with its author. Check the repository and licence before you install it.</p>
+          </div>
+        </aside>
+      )}
+      <div class="prose">
+        <Content />
+      </div>
+
+      {terms.length > 0 && (
+        <nav class="related" aria-label="Terms used on this page">
+          <h2>Terms used on this page</h2>
+          <ul>{terms.map((t) => <li><a href={`/glossary/${t.id}/`}>{t.data.term}</a></li>)}</ul>
+        </nav>
+      )}
+      <p class="section-more"><a href="/tools/">All tools</a></p>
+    </div>
+  </article>
+</BaseLayout>

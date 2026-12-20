@@ -1,13 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import Icon from '../components/Icon.astro';
 import { abs, breadcrumbs, graph, organization, organizationId } from '../lib/schema';
 
 const services = [
   {
     id: 'call-analysis',
-    icon: 'search' as const,
     name: 'Preliminary call analysis',
     lead: 'Before you spend weeks on a proposal, find out what the call asks for and whether your idea fits it.',
     items: [
@@ -20,7 +18,6 @@ const services = [
   },
   {
     id: 'first-draft',
-    icon: 'pen' as const,
     name: 'First draft of the proposal',
     lead: 'A structured first draft of the main sections, built from your idea, your team and the call text.',
     items: [
@@ -32,7 +29,6 @@ const services = [
   },
   {
     id: 'draft-review',
-    icon: 'check' as const,
     name: 'Review of an existing draft',
     lead: 'An evaluator-style read of the draft you already have, with scores and a list of fixes.',
     items: [
@@ -70,47 +66,39 @@ const schema = graph(
   schema={schema}
 >
   <PageHero
-    eyebrow="Services"
     title="Support for research proposals"
-    lead="Three services for researchers applying to Horizon Europe and other competitive calls. They cannot be bought yet. You can register your interest today."
+    lead="Three services for researchers applying to Horizon Europe and other competitive calls. They are not on sale yet. You can register your interest today, with no obligation."
     crumbs={crumbs}
-  >
-    <div class="hero__actions">
-      <span class="badge badge--muted">Coming soon</span>
-    </div>
-  </PageHero>
+  />
 
   <section class="section section--tight">
     <div class="container">
-      <div class="cards reveal-stagger" data-reveal>
+      <ul class="service-list reveal-stagger" data-reveal>
         {services.map((s) => (
-          <div class="card service-card" id={s.id}>
-            <div class="card__icon"><Icon name={s.icon} /></div>
-            <h2 class="service-card__title">{s.name}</h2>
-            <p>{s.lead}</p>
-            <ul>
-              {s.items.map((item) => <li><Icon name="check" />{item}</li>)}
-            </ul>
-            <div class="card__foot service-card__foot">
-              <span class="service-card__price">Price to be announced</span>
+          <li class="service" id={s.id}>
+            <div>
+              <h2>{s.name}</h2>
+              <p class="muted">{s.lead}</p>
             </div>
-            <button class="btn" type="button" disabled aria-disabled="true">Not available yet</button>
-            <a class="btn btn--ghost" href={`/contact/?topic=services&service=${s.id}`}>Register interest</a>
-          </div>
+            <ul>
+              {s.items.map((item) => <li>{item}</li>)}
+            </ul>
+            <div class="service__act">
+              <p>Not available yet. Price to be announced.</p>
+              <a class="btn" href={`/contact/?topic=services&service=${s.id}`}>Register interest</a>
+            </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 
-  <section class="section section--tight">
-    <div class="container--narrow">
-      <div class="notice reveal">
-        <Icon name="info" />
-        <div>
-          <p><strong>Why can't I buy these yet?</strong> The legal and tax setup for selling services across the EU is still being finalised. Until it is done, nothing on this page is an offer, and registering interest creates no obligation for you.</p>
-          <p>If you register, you will get one email when the services open. Your details are used for nothing else; see the <a href="/privacy/">privacy policy</a>.</p>
-        </div>
-      </div>
+  <section class="section">
+    <div class="container--narrow prose">
+      <h2>Why can't I buy these yet?</h2>
+      <p>The legal and tax setup for selling services across the EU is still being finalised. Until it is done, nothing on this page is an offer to sell, and registering interest creates no obligation for you or for us.</p>
+      <p>If you register, you will get one email when the services open. Your details are used for nothing else; see the <a href="/privacy/">privacy policy</a>.</p>
+      <p>Meanwhile, the free <a href="/tools/">tools</a> can help with part of the work, for example collecting the figures for the state of the art with <a href="/tools/hire-your-research-assistant/">Hire your research assistant</a>.</p>
     </div>
   </section>
 </BaseLayout>

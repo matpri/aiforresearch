@@ -19,13 +19,18 @@ const { Content, headings } = await render(post);
 const { title, description, pubDate, issue, tags, sources, aiGenerated, model } = post.data;
 const url = abs(`/news/${post.id}/`);
 const minutes = readingTime(post.body ?? '');
-const stories = headings.filter((h) => h.depth === 3);
+// Index of the issue: the numbered top stories, then the other sections (trending skills, quick hits, takeaway).
+const topStart = headings.findIndex((h) => h.depth === 2 && /top stories/i.test(h.text));
+const afterTop = headings.slice(topStart + 1);
+const topEnd = afterTop.findIndex((h) => h.depth === 2);
+const stories = (topEnd === -1 ? afterTop : afterTop.slice(0, topEnd)).filter((h) => h.depth === 3);
+const sections = headings.filter((h) => h.depth === 2 && !/top stories/i.test(h.text));
 const MODEL_NAMES: Record<string, string> = { 'claude-haiku-5-5': 'Claude Haiku 5.5' };
 const modelName = (model && MODEL_NAMES[model]) || model || 'Claude Haiku';
 
 const crumbs = [
   { name: 'Home', path: '/' },
-  { name: 'Weekly AI News', path: '/news/' },
+  { name: 'Weekly news', path: '/news/' },
   { name: `Issue #${issue}`, path: `/news/${post.id}/` },
 ];
 
@@ -64,28 +69,23 @@ const schema = graph(
   schema={schema}
 >
   <article>
-    <header class="page-hero hero">
+    <header class="article-head">
       <div class="container--narrow">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
           <ol>
             <li><a href="/">Home</a></li>
-            <li><a href="/news/">Weekly AI News</a></li>
-            <li aria-current="page">Issue #{issue}</li>
+            <li><a href="/news/">Weekly news</a></li>
+            <li aria-current="page">Issue {issue}</li>
           </ol>
         </nav>
-        <div class="reveal">
-          <p class="eyebrow">Issue #{issue}</p>
-          <h1>{title}</h1>
-          <p>{description}</p>
-          <div class="article-meta">
-            <span><Icon name="calendar" class="inline-icon" /> <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time></span>
-            <span><Icon name="clock" class="inline-icon" /> {minutes} min read</span>
-            <span><Icon name="news" class="inline-icon" /> {sources} sources</span>
-          </div>
-          {tags.length > 0 && (
-            <ul class="tags article-tags" aria-label="Topics">{tags.map((t) => <li>{t}</li>)}</ul>
-          )}
-        </div>
+        <p class="muted">Issue {issue}, <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time></p>
+        <h1>{title}</h1>
+        <p class="article-head__lead">{description}</p>
+        <p class="article-meta">
+          <span>{minutes} min read</span>
+          <span>{sources} sources</span>
+          {tags.length > 0 && <span>{tags.slice(0, 5).join(', ')}</span>}
+        </p>
       </div>
     </header>
 
@@ -106,6 +106,9 @@ const schema = graph(
           <ol>
             {stories.map((h) => <li><a href={`#${h.slug}`}>{h.text.replace(/^\d+\.\s*/, '')}</a></li>)}
           </ol>
+          {sections.length > 0 && (
+            <p class="muted">Also: {sections.map((h, i) => <>{i > 0 && ', '}<a href={`#${h.slug}`}>{h.text}</a></>)}</p>
+          )}
         </nav>
       )}
 

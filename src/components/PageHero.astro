@@ -1,13 +1,14 @@
 ---
 interface Props {
-  eyebrow: string;
   title: string;
   lead?: string;
   crumbs?: { name: string; path: string }[];
+  /** Kept for backwards compatibility; no longer displayed. */
+  eyebrow?: string;
 }
-const { eyebrow, title, lead, crumbs = [] } = Astro.props;
+const { title, lead, crumbs = [] } = Astro.props;
 ---
-<section class="page-hero hero">
+<section class="page-hero">
   <div class="container">
     {crumbs.length > 0 && (
       <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -19,9 +20,8 @@ const { eyebrow, title, lead, crumbs = [] } = Astro.props;
       </nav>
     )}
     <div class="reveal">
-      <p class="eyebrow">{eyebrow}</p>
       <h1>{title}</h1>
-      {lead && <p>{lead}</p>}
+      {lead && <p class="page-hero__lead">{lead}</p>}
       <slot />
     </div>
   </div>

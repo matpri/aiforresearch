@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { getTools } from '../../lib/collections';
+import { abs, breadcrumbs, graph, organizationId } from '../../lib/schema';
+
+const tools = await getTools();
+const ours = tools.filter((t) => t.data.byUs);
+const others = tools.filter((t) => !t.data.byUs);
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Tools', path: '/tools/' },
+];
+const schema = graph(
+  {
+    '@type': 'CollectionPage',
+    '@id': abs('/tools/'),
+    url: abs('/tools/'),
+    name: 'Free AI tools for researchers',
+    description: 'Free Claude Code plugins and skills for research, made by AI for Research and by others.',
+    isPartOf: { '@id': abs('/#website') },
+    publisher: { '@id': organizationId },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/tools/${t.id}/`), name: t.data.name })),
+    },
+  },
+  breadcrumbs(crumbs),
+);
+---
+<BaseLayout
+  title="Free AI tools for researchers: Claude Code plugins and skills"
+  description="Free, open-source Claude Code plugins and skills for research work, each explained in plain words with an example of how to use it."
+  schema={schema}
+>
+  <PageHero
+    title="Free tools for research"
+    lead="Plugins and skills that add a research task to Claude. Each one is free, open source, and explained in plain words on its own page."
+    crumbs={crumbs}
+  >
+    <p class="muted">New to these words? The <a href="/glossary/">glossary</a> explains what a <a href="/glossary/plugin/">plugin</a> and a <a href="/glossary/skill/">skill</a> are.</p>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head">
+        <h2>Made by AI for Research</h2>
+        <p>Tools built and maintained here, free for everyone under the MIT licence.</p>
+      </div>
+      <div class="tool-grid reveal-stagger" data-reveal>
+        {ours.map((t) => (
+          <article class="tool-card tool-card--ours">
+            <p class="tool-card__kind">{t.data.kind}</p>
+            <h3><a href={`/tools/${t.id}/`}>{t.data.name}</a></h3>
+            <p>{t.data.summary}</p>
+            <p class="tool-card__by">Free, {t.data.license} licence</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Useful tools made by others</h2>
+        <p>Open-source tools by other people that are worth knowing. They are listed for information only: AI for Research did not write them and does not maintain them.</p>
+      </div>
+      <div class="tool-grid reveal-stagger" data-reveal>
+        {others.map((t) => (
+          <article class="tool-card">
+            <p class="tool-card__kind">{t.data.kind}</p>
+            <h3><a href={`/tools/${t.id}/`}>{t.data.name}</a></h3>
+            <p>{t.data.summary}</p>
+            <p class="tool-card__by muted">By {t.data.author}, {t.data.license} licence</p>
+          </article>
+        ))}
+      </div>
+      <p class="section-more muted">Third-party tools run on your computer with your permissions. Read their code and licence before you install them. See the <a href="/terms/">terms of use</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

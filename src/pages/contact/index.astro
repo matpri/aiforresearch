@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import Icon from '../../components/Icon.astro';
 import { SITE } from '../../config';
 import { abs, breadcrumbs, graph, organization } from '../../lib/schema';
 
@@ -22,7 +21,6 @@ const hasForm = Boolean(SITE.web3formsKey);
   schema={schema}
 >
   <PageHero
-    eyebrow="Contact"
     title="Get in touch"
     lead="Questions, corrections to an issue, a source we should follow, or interest in the services. Replies usually take a few working days."
     crumbs={crumbs}
@@ -68,16 +66,15 @@ const hasForm = Boolean(SITE.web3formsKey);
               <span>I have read the <a href="/privacy/">privacy policy</a> and agree that my name, email and message are used to answer this request.</span>
             </label>
             <div>
-              <button class="btn btn--primary" type="submit">Send message <Icon name="arrow" /></button>
+              <button class="btn btn--primary" type="submit">Send message</button>
             </div>
             <p class="form-note">The form is delivered through Web3Forms, which forwards it to our inbox. Please don't send confidential proposal text through this form.</p>
           </form>
         ) : (
           <div class="card">
-            <div class="card__icon"><Icon name="mail" /></div>
             <h2>Write an email</h2>
             <p>The quickest way to reach us is a direct email. Tell us what it's about in the subject line.</p>
-            <p><a class="btn btn--primary" href={`mailto:${SITE.email}`}>{SITE.email} <Icon name="arrow" /></a></p>
+            <p><a class="btn btn--primary" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
           </div>
         )}
       </div>

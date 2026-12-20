@@ -1,9 +1,9 @@
 export const SITE = {
   name: 'AI for Research',
   url: 'https://aiforresearch.eu',
-  tagline: 'AI news, tools and insights for researchers',
+  tagline: 'AI news, tools and a glossary for researchers',
   description:
-    'A free weekly digest of the AI news that matters for scientists: new models, research tools, AI co-scientists, EU policy and funding.',
+    'Free weekly AI news for researchers in plain words, with practical examples, free Claude Code tools for research, and a beginner glossary of AI terms.',
   email: 'admin@aiforresearch.eu',
   locale: 'en_GB',
   owner: {
@@ -19,8 +19,9 @@ export const SITE = {
 };
 
 export const NAV = [
-  { href: '/news/', label: 'Weekly News' },
+  { href: '/news/', label: 'Weekly news' },
+  { href: '/tools/', label: 'Tools' },
+  { href: '/glossary/', label: 'Glossary' },
   { href: '/services/', label: 'Services' },
   { href: '/about/', label: 'About' },
-  { href: '/contact/', label: 'Contact' },
 ];
