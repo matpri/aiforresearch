@@ -78,6 +78,34 @@
       "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week",
       "text": "**Has an AI assistant ever rewritten half your script when you only asked for one fix?**\n\nYou ask for one small change. You get 200 new lines, helper functions nobody asked for, and the bug you wanted fixed is still there. 😩\n\n🐴 Ponytail is a free plugin for Claude Code that tells the AI to write only the code the task needs. Input checks and security code stay in. The extras go.\n\n📊 Its README runs the agent with and without Ponytail on 39 tasks and reports less code, less time and lower cost.\n\n🔬 In research: you ask the AI to fix the date column in your survey data. With Ponytail you get the few lines that do that, short enough to check line by line before they touch your results.\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week\n🔗 Repository: https://github.com/DietrichGebert/ponytail\n\n#ClaudeCode #PhDLife #OpenScience\n\n🤖 Written with AI from the AI for Research weekly digest.",
       "posted_at": "2026-12-24T19:39:36+00:00"
+    },
+    {
+      "id": "ponytail-v3",
+      "scheduled_at": "2099-01-01T00:00:00+00:00",
+      "item": "K2",
+      "title": "DietrichGebert/ponytail",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week",
+      "text": "**Has an AI assistant ever rewritten half your script when you only asked for one fix?**\n\nYou ask for one small change. You get 200 new lines, helper functions nobody asked for, and the bug you wanted fixed is still there. 😩\n\n🐴 **Ponytail** is a free plugin for Claude Code that tells the AI to write only the code the task needs. Input checks and security code stay in. The extras go.\n\n📊 Its README runs the agent with and without Ponytail on 39 tasks and reports less code, less time and lower cost.\n\n🔬 In research: you ask the AI to fix the date column in your survey data. With Ponytail you get the few lines that do that, short enough to check line by line before they touch your results.\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week\n🔗 Repository: https://github.com/DietrichGebert/ponytail\n\n#ClaudeCode #PhDLife #OpenScience\n\n🤖 Written with AI from the AI for Research weekly digest.",
+      "posted_at": null,
+      "card": {
+        "template": "flow",
+        "kicker": "Trending Claude Code skill",
+        "heading": "Ponytail",
+        "items": [
+          {
+            "label": "The problem",
+            "text": "You ask for one fix. The AI rewrites half your script."
+          },
+          {
+            "label": "Ponytail",
+            "text": "Only the code the task needs. Checks and security stay in."
+          },
+          {
+            "label": "The result",
+            "text": "Less code, time and cost on 39 test tasks, says its README."
+          }
+        ]
+      }
     }
   ]
 }

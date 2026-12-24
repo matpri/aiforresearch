@@ -37,6 +37,16 @@ jobs:
         if: github.event.inputs.mode == 'prepare' || github.event.inputs.mode == 'preview'
         run: pip install -r scripts/requirements.txt
 
+      - uses: actions/setup-node@v4
+        if: github.event.inputs.mode == 'prepare' || github.event.inputs.mode == 'preview'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install fonts for the cards (prepare only)
+        if: github.event.inputs.mode == 'prepare' || github.event.inputs.mode == 'preview'
+        run: npm ci
+
       - name: Send the due post
         env:
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
@@ -46,8 +56,8 @@ jobs:
           case "$MODE" in
             dry-run) python scripts/post_social.py --dry-run ;;
             test) python scripts/post_social.py --test ;;
-            prepare) python scripts/generate_social.py --force ;;
-            preview) python scripts/generate_social.py --force --preview ;;
+            prepare) python scripts/generate_social.py --force && python scripts/render_cards.py ;;
+            preview) python scripts/generate_social.py --force --preview && python scripts/render_cards.py scripts/data/social-preview.json ;;
             *) python scripts/post_social.py ;;
           esac
 
@@ -55,7 +65,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add scripts/data/social-queue.json scripts/data/social-preview.json 2>/dev/null || true
+          git add scripts/data/social-queue.json scripts/data/social-preview.json public/social 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "Queue unchanged."
             exit 0

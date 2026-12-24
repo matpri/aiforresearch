@@ -24,6 +24,21 @@ from pathlib import Path
 
 QUEUE_FILE = Path(__file__).resolve().parent / "data" / "social-queue.json"
 MAX_LATE = dt.timedelta(hours=36)
+# Cards are committed to the repository, so GitHub serves them as soon as they are pushed.
+CARD_BASE = "https://raw.githubusercontent.com/matpri/aiforresearch/main/public/social/"
+FALLBACK_IMAGE = "https://aiforresearch.eu/og-default.png"
+
+
+def image_url(post_id: str) -> str:
+    url = CARD_BASE + post_id + ".png"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30) as r:
+            if r.status == 200:
+                return url
+    except Exception:
+        pass
+    print(f"No card found for {post_id}; using the default image.")
+    return FALLBACK_IMAGE
 
 # LinkedIn stores post text as "little text": these characters are markup and must be escaped
 # with a backslash, or the post can be cut short (e.g. at the first parenthesis).
@@ -88,6 +103,7 @@ def main() -> int:
             "text": little_text("TEST from aiforresearch.eu (must not be published). #Test"),
             "url": "https://aiforresearch.eu/",
             "title": "Test",
+            "image_url": FALLBACK_IMAGE,
         })
         if status:
             print(f"Test payload sent, HTTP {status}.")
@@ -119,7 +135,8 @@ def main() -> int:
     elif args.dry_run:
         print(f"Would send {due['id']} ({due['scheduled_at']}):\n\n{linkedin_text(due['text'])}")
     else:
-        status = send({"test": False, "id": due["id"], "text": linkedin_text(due["text"]), "url": due["url"], "title": due["title"]})
+        status = send({"test": False, "id": due["id"], "text": linkedin_text(due["text"]), "url": due["url"],
+                       "title": due["title"], "image_url": image_url(due["id"])})
         if status == 0:
             pass  # no webhook configured yet; keep the post for later
         elif 200 <= status < 300:

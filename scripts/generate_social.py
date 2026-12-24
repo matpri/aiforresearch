@@ -24,6 +24,8 @@ import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -41,13 +43,20 @@ MIN_CHARS, MAX_CHARS = 380, 1150
 
 # Weekly plan, Europe/Rome time. day: 0 = Monday. kind = which IDs the slot may use.
 SLOTS = [
-    {"day": 0, "time": "12:30", "kind": "issue", "prefixes": ("I",)},
-    {"day": 1, "time": "08:30", "kind": "story", "prefixes": ("S",)},
-    {"day": 1, "time": "12:30", "kind": "skill", "prefixes": ("K",)},
-    {"day": 2, "time": "08:30", "kind": "story", "prefixes": ("S",)},
-    {"day": 3, "time": "08:30", "kind": "story", "prefixes": ("S",)},
-    {"day": 3, "time": "12:30", "kind": "learn", "prefixes": ("T", "G")},
-    {"day": 4, "time": "08:30", "kind": "skill or story", "prefixes": ("K", "S")},
+    {"day": 0, "time": "12:30", "kind": "issue", "prefixes": ("I",), "template": "flow", "question": False,
+     "format": "what this week's issue covers: the one finding a researcher should not miss, then two more"},
+    {"day": 1, "time": "08:30", "kind": "story", "prefixes": ("S",), "template": "flow", "question": False,
+     "format": "problem -> solution"},
+    {"day": 1, "time": "12:30", "kind": "skill", "prefixes": ("K",), "template": "before_after", "question": False,
+     "format": "problem -> solution, with a before/after"},
+    {"day": 2, "time": "08:30", "kind": "story", "prefixes": ("S",), "template": "number", "question": True,
+     "format": "one number explained (pick a story whose material contains a clear number)"},
+    {"day": 3, "time": "08:30", "kind": "story", "prefixes": ("S",), "template": "flow", "question": False,
+     "format": "something to check before you trust an AI result, or a risk a team could miss"},
+    {"day": 3, "time": "12:30", "kind": "learn", "prefixes": ("T", "G"), "template": "before_after", "question": False,
+     "format": "a free tool to try, or a term every researcher using AI should know"},
+    {"day": 4, "time": "08:30", "kind": "skill or story", "prefixes": ("K", "S"), "template": "flow", "question": True,
+     "format": "something to try this week"},
 ]
 
 SYSTEM_PROMPT = """You write the LinkedIn posts of "AI for Research", a page that follows a free weekly digest of AI news for researchers (aiforresearch.eu). The readers are scientists, PhD students, research managers and grant writers, mostly in Europe, and most are not AI specialists.
@@ -75,8 +84,38 @@ For policy or funding news, the "problem" is what a research team risks missing,
 ## Voice (strict)
 Talk to the reader as "you". Never praise the item ("impressive", "exciting", "powerful"). No em dashes (—), no spaced en dashes, no exclamation marks, no "not just X but Y", no "Here's the thing", "Let that sink in", "game-changer", "delve", "leverage", "unlock", "revolutionize", "landscape", "crucial", "pivotal", "seamless", "robust", "cutting-edge", "in today's", "dive into", "imagine", "excited to share", "thrilled".
 
+## Choosing items
+Prefer what a researcher can try or check right away: tools and skills for research work, reproducibility and research integrity, AI for science, energy and climate modelling, Horizon Europe and research funding. Skip items that only matter to AI companies or investors.
+
+## Format and question
+Each slot gives a format; shape the post around it so the week does not repeat itself. When a slot says "question: yes", end the text with one short, specific question to readers about their own work (for example "Which step of your analysis would you hand to an agent first?"). Otherwise end on the example.
+
+## Card
+Each post also gets a small diagram card, drawn by a script from your fields. Plain text only: no emojis, no asterisks.
+- template: use the slot's template. If the slot asks for "number" but the item has no clear number in its material, use "flow".
+- kicker: the category, max 32 characters (e.g. "Trending Claude Code skill", "Research integrity", "EU funding", "Glossary", "This week's issue").
+- heading: the name of the tool, study or topic, max 28 characters.
+- flow: exactly 3 items, top to bottom, e.g. {"The problem", ...}, {"<name>", what it does}, {"The result" or "Try this", ...}.
+- before_after: exactly 2 items, e.g. {"Before", ...}, {"With <name>", ...} or {"The risk", ...}, {"What to check", ...}.
+- number: "number" is a figure copied exactly from the material (e.g. "18–66%", "$100 million", "39 tasks"); "caption" says what it measures in max 70 characters; 1 item with a practical tip.
+- labels max 22 characters, item texts max 75 characters. Same facts as the post, nothing new.
+
 ## Output
 One post per slot, in slot order. For each: the slot number, the ID of the item you chose (it must match the slot's allowed kinds), the post text, and 2 or 3 hashtags without the # sign (e.g. AIforScience, PhDLife, HorizonEurope, ClaudeCode, OpenScience, ResearchIntegrity). Never use the same item twice. Prefer the stories most useful to a broad research audience for story slots."""
+
+
+class CardItem(BaseModel):
+    label: str
+    text: str
+
+
+class Card(BaseModel):
+    template: Literal["flow", "before_after", "number"]
+    kicker: str
+    heading: str
+    number: str = ""
+    caption: str = ""
+    items: list[CardItem]
 
 
 class Post(BaseModel):
@@ -84,6 +123,7 @@ class Post(BaseModel):
     item_id: str = Field(description="ID of the chosen item, e.g. S3, K1, T1, G4, I0")
     text: str = Field(description="Post text without links, hashtags or AI label")
     hashtags: list[str] = Field(description="2 or 3 hashtags without #")
+    card: Card
 
 
 class Plan(BaseModel):
@@ -205,7 +245,10 @@ def week_slots(pub: dt.datetime) -> list[dict]:
 def user_prompt(items: dict[str, dict], slots: list[dict]) -> str:
     lines = ["## Slots"]
     for s in slots:
-        lines.append(f"Slot {s['slot']}: {s['when'].strftime('%A %H:%M')}, kind: {s['kind']} (IDs starting with {' or '.join(s['prefixes'])})")
+        lines.append(
+            f"Slot {s['slot']}: {s['when'].strftime('%A %H:%M')}, kind: {s['kind']} (IDs starting with {' or '.join(s['prefixes'])}), "
+            f"format: {s['format']}, card template: {s['template']}, question: {'yes' if s['question'] else 'no'}"
+        )
     lines.append("\n## Material")
     for k, v in items.items():
         lines.append(f"[{k}] ({v['kind']}) {v['facts']}")
@@ -253,10 +296,34 @@ def check(plan: Plan, items: dict[str, dict], slots: list[dict]) -> list[str]:
             problems.append(f"slot {p.slot}: banned word or phrase '{w}'")
         if re.search(r"\bnot just\b.*\bbut\b", p.text.lower()):
             problems.append(f"slot {p.slot}: 'not just X but Y'")
+        problems += card_problems(p, items)
     missing = set(by_slot) - {p.slot for p in plan.posts}
     if missing:
         problems.append(f"missing slots: {sorted(missing)}")
     return problems
+
+
+def card_problems(p: Post, items: dict[str, dict]) -> list[str]:
+    c, out = p.card, []
+    want = {"flow": 3, "before_after": 2}.get(c.template)
+    if want and len(c.items) != want:
+        out.append(f"slot {p.slot}: card '{c.template}' needs exactly {want} items")
+    if c.template == "number":
+        facts = items.get(p.item_id, {}).get("facts", "")
+        digits = re.sub(r"\D", "", c.number)
+        if not c.number or not digits or digits not in re.sub(r"\D", "", facts):
+            out.append(f"slot {p.slot}: card number '{c.number}' is not in the item's material (use flow instead)")
+        if len(c.caption) > 80:
+            out.append(f"slot {p.slot}: card caption too long")
+    if len(c.kicker) > 34 or len(c.heading) > 30:
+        out.append(f"slot {p.slot}: card kicker or heading too long")
+    for it in c.items:
+        if len(it.label) > 24 or len(it.text) > 80:
+            out.append(f"slot {p.slot}: card item too long ('{it.label}')")
+    blob = " ".join([c.kicker, c.heading, c.caption] + [f"{i.label} {i.text}" for i in c.items])
+    if "*" in blob or re.search(r"[\U0001F300-\U0001FAFF]", blob):
+        out.append(f"slot {p.slot}: no emojis or asterisks on the card")
+    return out
 
 
 def call_model(prompt: str, feedback: str | None = None) -> Plan:
@@ -301,6 +368,13 @@ def compose(p: Post, item: dict) -> str:
     tags = " ".join("#" + re.sub(r"[^A-Za-z0-9]", "", t) for t in p.hashtags[:3] if t.strip())
     parts = [text, "\n".join(links), tags, f"🤖 {AI_LABEL}"]
     return "\n\n".join(x for x in parts if x)
+
+
+def tidy_card(card: dict) -> dict:
+    for k in ("kicker", "heading", "number", "caption"):
+        card[k] = gn.tidy(card.get(k, "")) if k != "number" else card.get(k, "").strip()
+    card["items"] = [{"label": gn.tidy(i["label"]), "text": gn.tidy(i["text"])} for i in card.get("items", [])]
+    return card
 
 
 def tidy_post(text: str) -> str:
@@ -362,12 +436,13 @@ def main() -> int:
         used.add(p.item_id)
         item = items[p.item_id]
         posts.append({
-            "id": f"{path.stem}-{p.slot}",
+            "id": f"{'preview-' if args.preview else ''}{path.stem}-{p.slot}",
             "scheduled_at": s["when"].isoformat(),
             "item": p.item_id,
             "title": item["title"],
             "url": item["url"],
             "text": compose(p, item),
+            "card": tidy_card(p.card.model_dump()),
             "posted_at": None,
         })
     if not posts:
