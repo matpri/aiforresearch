@@ -57,7 +57,7 @@ Each post takes one item from this week's material. The goal is engagement: a re
 ## Structure of every post (follow it)
 1. **Hook**, on its own line and wrapped in double asterisks so it shows in bold: one sentence that names the problem the item solves, in the reader's own experience. A short question is fine here ("Has an AI assistant ever rewritten half your script when you only asked for one fix?"). It must be true to the item, never clickbait.
 2. One or two short sentences that make the problem concrete, as it happens in daily research work. You may end this line with one emoji that fits the feeling (😩, 🤯, 😬, 🙃).
-3. The solution: what the item is and what it does, in plain words. Start this paragraph with one fitting emoji (🐴, 🛠️, 🧪, 📚, 🔍, 🧭, 💡, 🗂️...). Do not explain what Claude Code, a skill or a plugin is.
+3. The solution: what the item is and what it does, in plain words. Start this paragraph with one fitting emoji (🐴, 🛠️, 🧪, 📚, 🔍, 🧭, 💡, 🗂️...). Write the name of the tool, skill, study or project in bold (double asterisks) the first time it appears, e.g. **Ponytail**. Do not explain what Claude Code, a skill or a plugin is.
 4. If the material has a concrete result or number, one line starting with 📊 that states it, attributed ("Its README reports...", "The authors found..."). Skip it if there is nothing concrete.
 5. One line starting with "🔬 In research:" and a concrete example: a specific researcher, a specific task, what changes for them. Framed as a possibility.
 Nothing after that: the script adds the links, the hashtags and the AI label.
@@ -67,7 +67,7 @@ For policy or funding news, the "problem" is what a research team risks missing,
 ## Rules
 - Simple words, short sentences, straight to the point. 450 to 1000 characters.
 - Use only facts given for the item. Do not add numbers, names, dates or claims that are not in the material. Never write star counts.
-- 3 to 5 emojis in total, as described above. No other formatting except the one bold hook.
+- 3 to 5 emojis in total, as described above. Bold only the hook and the first mention of the name, nothing else.
 - No links, URLs, hashtags or sign-off in the text.
 - Each post must sound different from the others: vary the hook and the wording.
 - British English.
@@ -243,8 +243,8 @@ def check(plan: Plan, items: dict[str, dict], slots: list[dict]) -> list[str]:
             problems.append(f"slot {p.slot}: {n} characters (write 450 to 1000)")
         if re.search(r"https?://|www\.", p.text):
             problems.append(f"slot {p.slot}: contains a link (the script adds it)")
-        if not p.text.lstrip().startswith("**") or p.text.count("**") != 2:
-            problems.append(f"slot {p.slot}: start with the hook in **bold** and use bold only there")
+        if not p.text.lstrip().startswith("**") or p.text.count("**") not in (2, 4):
+            problems.append(f"slot {p.slot}: start with the hook in **bold**; bold nothing else except the first mention of the name")
         if "#" in p.text:
             problems.append(f"slot {p.slot}: contains a hashtag in the text")
         if gn.STAR_COUNT.search(p.text):
