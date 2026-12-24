@@ -5,6 +5,7 @@ export const SITE = {
   description:
     'Free weekly AI news for researchers in plain words, with practical examples, free Claude Code tools for research, and a beginner glossary of AI terms.',
   email: 'admin@aiforresearch.eu',
+  linkedin: 'https://www.linkedin.com/company/ai-for-research/',
   locale: 'en_GB',
   owner: {
     name: 'Matteo Prina',

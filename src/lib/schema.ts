@@ -15,6 +15,7 @@ export const organization = {
   email: SITE.email,
   founder: { '@id': personId },
   description: SITE.description,
+  sameAs: [SITE.linkedin],
 };
 
 export const person = {

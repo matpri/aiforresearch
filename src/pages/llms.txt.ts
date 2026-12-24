@@ -36,6 +36,7 @@ export async function GET(_context: APIContext) {
     '',
     '## Optional',
     `- [RSS feed](${SITE.url}/rss.xml)`,
+    `- [LinkedIn page](${SITE.linkedin})`,
     `- [Privacy policy](${SITE.url}/privacy/)`,
     `- [Legal notice](${SITE.url}/legal-notice/)`,
     `- [Terms of use](${SITE.url}/terms/)`,
