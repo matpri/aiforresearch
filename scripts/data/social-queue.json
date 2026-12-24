@@ -23,13 +23,12 @@
     },
     {
       "id": "ai-biology-conjectures-paper-integrity-2026-12-21-3",
-      "scheduled_at": "2026-12-22T12:30:00+01:00",
+      "scheduled_at": "2026-12-24T19:31:11+00:00",
       "item": "K2",
       "title": "DietrichGebert/ponytail",
       "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week",
-      "text": "A Claude Code plugin called ponytail tells the agent to write only the code a task needs.\n\nClaude Code is Anthropic's agent that edits files and runs commands in a folder on your computer. A plugin is a package that installs skills, which are sets of instructions that teach Claude a task.\n\nThe README compares the agent with and without the skill on 39 benchmark tasks. It reports less code, time and cost, and says the security tasks passed in every run with the skill. Validation and security code stay in.\n\nA PhD student who uses an agent to write data-cleaning scripts could get shorter scripts that are quicker to check line by line. Find the full skill details in this week's issue.\n\nhttps://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/?utm_source=linkedin&utm_medium=social&utm_campaign=weekly#trending-claude-code-skills-this-week\n\n#ClaudeCode #PhDLife\n\nWritten with AI from the AI for Research weekly digest.",
-      "posted_at": null,
-      "skipped": "holiday week, publishing starts with the next issue"
+      "text": "A Claude Code plugin called ponytail tells the agent to write only the code a task needs.\n\nClaude Code is Anthropic's agent that edits files and runs commands in a folder on your computer. A plugin is a package that installs skills, which are sets of instructions that teach Claude a task.\n\nThe README compares the agent with and without the skill on 39 benchmark tasks. It reports less code, time and cost, and says the security tasks passed in every run with the skill. Validation and security code stay in.\n\nA PhD student who uses an agent to write data-cleaning scripts could get shorter scripts that are quicker to check line by line. Find the full skill details in this week's issue.\n\nhttps://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week\n\n#ClaudeCode #PhDLife\n\nWritten with AI from the AI for Research weekly digest.",
+      "posted_at": null
     },
     {
       "id": "ai-biology-conjectures-paper-integrity-2026-12-21-4",
