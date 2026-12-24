@@ -1,0 +1,64 @@
+name: LinkedIn posts
+
+# Sends the next due post from scripts/data/social-queue.json to the Make.com webhook,
+# which publishes it on the AI for Research LinkedIn page. At most one post per run.
+on:
+  schedule:
+    # Every hour at :35 from 06:35 to 12:35 UTC, Monday to Friday. The script decides what is due
+    # (slot times are in Europe/Rome), so summer and winter time both work.
+    - cron: "35 6-12 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "post = send the due post; dry-run = show it only; test = send a test payload (filtered out in Make); prepare = write this week's posts again from the latest issue"
+        type: choice
+        options: [post, dry-run, test, prepare]
+        default: dry-run
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies (prepare only)
+        if: github.event.inputs.mode == 'prepare'
+        run: pip install -r scripts/requirements.txt
+
+      - name: Send the due post
+        env:
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          ANTHROPIC_API_KEY: ${{ github.event.inputs.mode == 'prepare' && secrets.ANTHROPIC_API_KEY || '' }}
+          MODE: ${{ github.event.inputs.mode || 'post' }}
+        run: |
+          case "$MODE" in
+            dry-run) python scripts/post_social.py --dry-run ;;
+            test) python scripts/post_social.py --test ;;
+            prepare) python scripts/generate_social.py --force ;;
+            *) python scripts/post_social.py ;;
+          esac
+
+      - name: Save the queue state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/data/social-queue.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Queue unchanged."
+            exit 0
+          fi
+          git commit -m "LinkedIn queue: update [skip ci]"
+          git pull --rebase
+          git push

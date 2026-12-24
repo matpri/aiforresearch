@@ -35,6 +35,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/generate_news.py
 
+      - name: Prepare this week's LinkedIn posts
+        # A failure here must not block the issue.
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/generate_social.py
+
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc

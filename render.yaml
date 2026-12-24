@@ -7,6 +7,11 @@ services:
     branch: main
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
+    # Queue updates from the LinkedIn workflow don't change the site: no rebuild for them.
+    buildFilter:
+      ignoredPaths:
+        - scripts/data/**
+        - .github/**
     envVars:
       - key: NODE_VERSION
         value: "24"

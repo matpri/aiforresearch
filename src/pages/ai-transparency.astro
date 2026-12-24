@@ -56,6 +56,11 @@ const displayUrl = (u: string) => {
         <li><strong>Publish.</strong> The script saves the issue, the site is rebuilt, and the issue goes live.</li>
       </ol>
 
+      <h2>LinkedIn posts</h2>
+      <p>
+        After each issue, Claude Haiku also writes a few short posts for the <a href={SITE.linkedin} rel="noopener">AI for Research LinkedIn page</a>, one item per post, using only the facts in the issue. The script adds the link to the site and the line "Written with AI from the AI for Research weekly digest." The posts are published automatically on weekdays through Make.com, without human review. Links in the posts carry campaign tags (utm_source=linkedin) so that visits from LinkedIn can be counted; the tags identify the post, not you.
+      </p>
+
       <h2>What can go wrong</h2>
       <p>
         AI models make mistakes. A summary can misread a source, miss context that was not in the feed, or overstate what a study found. Feed summaries are short, so the model sometimes works from a headline and two sentences. Read the original source before you rely on a story.
