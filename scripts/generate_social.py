@@ -43,20 +43,20 @@ MIN_CHARS, MAX_CHARS = 380, 1150
 
 # Weekly plan, Europe/Rome time. day: 0 = Monday. kind = which IDs the slot may use.
 SLOTS = [
-    {"day": 0, "time": "12:30", "kind": "issue", "prefixes": ("I",), "template": "flow", "question": False,
-     "format": "what this week's issue covers: the one finding a researcher should not miss, then two more"},
-    {"day": 1, "time": "08:30", "kind": "story", "prefixes": ("S",), "template": "flow", "question": False,
-     "format": "problem -> solution"},
-    {"day": 1, "time": "12:30", "kind": "skill", "prefixes": ("K",), "template": "before_after", "question": False,
-     "format": "problem -> solution, with a before/after"},
-    {"day": 2, "time": "08:30", "kind": "story", "prefixes": ("S",), "template": "number", "question": True,
+    {"day": 0, "time": "12:30", "kind": "issue", "prefixes": ("I",), "template": "flow",
+     "format": "this week's issue: the problem in the takeaway, and the three stories that matter most"},
+    {"day": 1, "time": "08:30", "kind": "story", "prefixes": ("S",), "template": "flow", "format": "problem -> solution"},
+    {"day": 1, "time": "12:30", "kind": "skill", "prefixes": ("K",), "template": "before_after", "format": "problem -> solution"},
+    {"day": 2, "time": "08:30", "kind": "story", "prefixes": ("S",), "template": "number",
      "format": "one number explained (pick a story whose material contains a clear number)"},
-    {"day": 3, "time": "08:30", "kind": "story", "prefixes": ("S",), "template": "flow", "question": False,
-     "format": "something to check before you trust an AI result, or a risk a team could miss"},
-    {"day": 3, "time": "12:30", "kind": "learn", "prefixes": ("T", "G"), "template": "before_after", "question": False,
+    {"day": 2, "time": "12:30", "kind": "learn", "prefixes": ("T", "G"), "template": "flow",
      "format": "a free tool to try, or a term every researcher using AI should know"},
-    {"day": 4, "time": "08:30", "kind": "skill or story", "prefixes": ("K", "S"), "template": "flow", "question": True,
-     "format": "something to try this week"},
+    {"day": 3, "time": "08:30", "kind": "story", "prefixes": ("S",), "template": "before_after",
+     "format": "something to check before you trust an AI result, or a risk a team could miss"},
+    {"day": 3, "time": "12:30", "kind": "skill", "prefixes": ("K",), "template": "flow", "format": "problem -> solution"},
+    {"day": 4, "time": "08:30", "kind": "story", "prefixes": ("S",), "template": "flow", "format": "problem -> solution"},
+    {"day": 4, "time": "12:30", "kind": "skill, tool or term", "prefixes": ("K", "T", "G"), "template": "before_after",
+     "format": "something to try next week"},
 ]
 
 SYSTEM_PROMPT = """You write the LinkedIn posts of "AI for Research", a page that follows a free weekly digest of AI news for researchers (aiforresearch.eu). The readers are scientists, PhD students, research managers and grant writers, mostly in Europe, and most are not AI specialists.
@@ -87,8 +87,9 @@ Talk to the reader as "you". Never praise the item ("impressive", "exciting", "p
 ## Choosing items
 Prefer what a researcher can try or check right away: tools and skills for research work, reproducibility and research integrity, AI for science, energy and climate modelling, Horizon Europe and research funding. Skip items that only matter to AI companies or investors.
 
-## Format and question
-Each slot gives a format; shape the post around it so the week does not repeat itself. When a slot says "question: yes", end the text with one short, specific question to readers about their own work (for example "Which step of your analysis would you hand to an agent first?"). Otherwise end on the example.
+## Format
+Each slot gives a format that decides which angle you take. The structure above never changes: every post has the bold hook, the concrete problem, the solution with the bold name, the 📊 line when there is a result, and the "🔬 In research:" line as the last line.
+For the issue slot: the hook names the problem behind this week's takeaway, the bold name is **This week's AI for Research issue**, the solution paragraph names the three stories that matter most, and the research line gives the takeaway as an action.
 
 ## Card
 Each post also gets a small diagram card, drawn by a script from your fields. Plain text only: no emojis, no asterisks.
@@ -247,7 +248,7 @@ def user_prompt(items: dict[str, dict], slots: list[dict]) -> str:
     for s in slots:
         lines.append(
             f"Slot {s['slot']}: {s['when'].strftime('%A %H:%M')}, kind: {s['kind']} (IDs starting with {' or '.join(s['prefixes'])}), "
-            f"format: {s['format']}, card template: {s['template']}, question: {'yes' if s['question'] else 'no'}"
+            f"format: {s['format']}, card template: {s['template']}"
         )
     lines.append("\n## Material")
     for k, v in items.items():
@@ -286,8 +287,13 @@ def check(plan: Plan, items: dict[str, dict], slots: list[dict]) -> list[str]:
             problems.append(f"slot {p.slot}: {n} characters (write 450 to 1000)")
         if re.search(r"https?://|www\.", p.text):
             problems.append(f"slot {p.slot}: contains a link (the script adds it)")
-        if not p.text.lstrip().startswith("**") or p.text.count("**") not in (2, 4):
-            problems.append(f"slot {p.slot}: start with the hook in **bold**; bold nothing else except the first mention of the name")
+        if not p.text.lstrip().startswith("**") or p.text.count("**") != 4:
+            problems.append(f"slot {p.slot}: start with the hook in **bold** and put the name in **bold** at its first mention; bold nothing else")
+        last = [ln for ln in p.text.strip().splitlines() if ln.strip()][-1]
+        if not last.strip().startswith("🔬 In research:"):
+            problems.append(f"slot {p.slot}: the last line must start with '🔬 In research:'")
+        if len(re.findall(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", p.text)) < 3:
+            problems.append(f"slot {p.slot}: use 3 to 5 emojis as in the structure")
         if "#" in p.text:
             problems.append(f"slot {p.slot}: contains a hashtag in the text")
         if gn.STAR_COUNT.search(p.text):
