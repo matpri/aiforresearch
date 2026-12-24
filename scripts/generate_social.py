@@ -335,25 +335,38 @@ def card_problems(p: Post, items: dict[str, dict]) -> list[str]:
 def call_model(prompt: str, feedback: str | None = None) -> Plan:
     import anthropic
 
-    client = anthropic.Anthropic(max_retries=4, timeout=300)
+    client = anthropic.Anthropic(max_retries=4, timeout=600)
     content = prompt + (f"\n\n{feedback}" if feedback else "")
-    response = client.messages.parse(
-        model=gn.MODEL,
-        max_tokens=8000,
-        system=SYSTEM_PROMPT,
-        output_config={"effort": "medium"},
-        output_format=Plan,
-        messages=[{"role": "user", "content": content}],
-    )
-    if response.stop_reason == "refusal":
-        raise RuntimeError("Model refused.")
-    if response.stop_reason == "max_tokens":
-        raise RuntimeError("Model output was cut off (max_tokens).")
-    if response.parsed_output is None:
-        raise RuntimeError("Model returned no parsable output.")
-    u = response.usage
-    print(f"  tokens: in={u.input_tokens} out={u.output_tokens}", file=sys.stderr)
-    return response.parsed_output
+    last_err: Exception | None = None
+    # Haiku thinks before answering; with nine posts the thinking can eat most of the budget
+    # and the JSON gets cut off. parse() then raises before stop_reason can be read, so the
+    # whole call is retried on any parse failure.
+    for attempt in range(1, 4):
+        try:
+            response = client.messages.parse(
+                model=gn.MODEL,
+                max_tokens=16000,
+                system=SYSTEM_PROMPT,
+                output_config={"effort": "medium"},
+                output_format=Plan,
+                messages=[{"role": "user", "content": content}],
+            )
+        except anthropic.APIError:
+            raise
+        except Exception as e:  # truncated or invalid JSON from the model
+            last_err = e
+            print(f"  attempt {attempt}: unparsable output ({type(e).__name__}); retrying", file=sys.stderr)
+            continue
+        u = response.usage
+        print(f"  attempt {attempt}: stop={response.stop_reason} in={u.input_tokens} out={u.output_tokens}",
+              file=sys.stderr)
+        if response.stop_reason == "refusal":
+            raise RuntimeError("Model refused.")
+        if response.stop_reason in ("max_tokens", "schema_enforcement_failed") or response.parsed_output is None:
+            last_err = RuntimeError(f"Bad output (stop_reason={response.stop_reason}).")
+            continue
+        return response.parsed_output
+    raise RuntimeError(f"No usable plan after 3 attempts: {last_err}")
 
 
 READ_MORE = {
