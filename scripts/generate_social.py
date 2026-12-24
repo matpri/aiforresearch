@@ -36,7 +36,6 @@ GLOSSARY_DIR = ROOT / "src" / "content" / "glossary"
 QUEUE_FILE = ROOT / "scripts" / "data" / "social-queue.json"
 SITE = "https://aiforresearch.eu"
 ROME = ZoneInfo("Europe/Rome")
-UTM = "utm_source=linkedin&utm_medium=social&utm_campaign=weekly"
 AI_LABEL = "Written with AI from the AI for Research weekly digest."
 MIN_CHARS, MAX_CHARS = 350, 1300
 
@@ -268,9 +267,7 @@ def call_model(prompt: str, feedback: str | None = None) -> Plan:
 
 def compose(p: Post, item: dict) -> str:
     text = tidy_post(p.text)
-    sep = "&" if "?" in item["url"].split("#")[0] else "?"
-    base, _, anchor = item["url"].partition("#")
-    url = f"{base}{sep}{UTM}" + (f"#{anchor}" if anchor else "")
+    url = item["url"]  # no tracking parameters: their underscores are markup in LinkedIn's little text
     tags = " ".join("#" + re.sub(r"[^A-Za-z0-9]", "", t) for t in p.hashtags[:3] if t.strip())
     return f"{text}\n\n{url}\n\n{tags}\n\n{AI_LABEL}".replace("\n\n\n\n", "\n\n")
 

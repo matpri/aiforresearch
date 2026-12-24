@@ -17,12 +17,25 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 import urllib.request
 from pathlib import Path
 
 QUEUE_FILE = Path(__file__).resolve().parent / "data" / "social-queue.json"
 MAX_LATE = dt.timedelta(hours=36)
+
+# LinkedIn stores post text as "little text": these characters are markup and must be escaped
+# with a backslash, or the post can be cut short (e.g. at the first parenthesis).
+# https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/little-text-format
+LITTLE_RESERVED = set("\\|{}@[]()<>#*_~")
+
+
+def little_text(text: str) -> str:
+    """Escape reserved characters; turn standalone #Tags into LinkedIn hashtag templates."""
+    escaped = "".join("\\" + c if c in LITTLE_RESERVED else c for c in text)
+    # A hashtag starts a word (so URL anchors such as /page/#section are left as escaped text).
+    return re.sub(r"(?<!\S)\\#([A-Za-z][A-Za-z0-9]*)", r"{hashtag|\\#|\1}", escaped)
 
 
 def send(payload: dict) -> int:
@@ -51,7 +64,7 @@ def main() -> int:
         status = send({
             "test": True,
             "id": "test",
-            "text": "TEST from aiforresearch.eu. This message must not be published.",
+            "text": little_text("TEST from aiforresearch.eu (must not be published). #Test"),
             "url": "https://aiforresearch.eu/",
             "title": "Test",
         })
@@ -83,9 +96,9 @@ def main() -> int:
     if due is None:
         print("Nothing due.")
     elif args.dry_run:
-        print(f"Would send {due['id']} ({due['scheduled_at']}):\n\n{due['text']}")
+        print(f"Would send {due['id']} ({due['scheduled_at']}):\n\n{little_text(due['text'])}")
     else:
-        status = send({"test": False, "id": due["id"], "text": due["text"], "url": due["url"], "title": due["title"]})
+        status = send({"test": False, "id": due["id"], "text": little_text(due["text"]), "url": due["url"], "title": due["title"]})
         if status == 0:
             pass  # no webhook configured yet; keep the post for later
         elif 200 <= status < 300:
