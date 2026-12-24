@@ -1,0 +1,68 @@
+{
+  "issue": "ai-biology-conjectures-paper-integrity-2026-12-21",
+  "posts": [
+    {
+      "id": "ai-biology-conjectures-paper-integrity-2026-12-21-1",
+      "scheduled_at": "2026-12-21T12:30:00+01:00",
+      "item": "I0",
+      "title": "AI biology conjectures, flagged papers and Horizon Europe budget",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/",
+      "text": "**Do you know how often your AI agent is right before you let it near your real data?**\nAn agent that reads files and runs code can sound certain while a step goes quietly wrong. 😬\n🧭 This week's issue of the digest covers Anthropic's AI biology conjectures, a Nature report on papers flagged by AI for random-looking data, and an audit protocol for AI discovery agents. It also looks at calls for a bigger EU research budget and guidelines for studies that use language models as subjects. Four Claude Code skills close the issue.\n🔬 In research: A team could run its agent once on a dataset where the answer is already known, log each decision it makes, and check those decisions by hand before the agent sees new results.\n\n👉 Read this week's issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/\n\n#AIforScience #OpenScience #PhDLife\n\n🤖 Written with AI from the AI for Research weekly digest.",
+      "posted_at": null
+    },
+    {
+      "id": "ai-biology-conjectures-paper-integrity-2026-12-21-2",
+      "scheduled_at": "2026-12-22T08:30:00+01:00",
+      "item": "S1",
+      "title": "Anthropic releases hundreds of AI biology conjectures",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#1-anthropic-releases-hundreds-of-ai-biology-conjectures",
+      "text": "**Have you ever had a promising idea that nobody on your team had time to test?**\nHundreds of untested ideas can pile up faster than any lab can check them. 🤯\n🧪 Anthropic has released hundreds of AI-generated biology conjectures. Nature describes them as insights backed by computer evidence, but not yet confirmed in experiments. The company offers $100 million to scientists who test them.\n🔬 In research: A molecular biology group could pick the one conjecture closest to its own project and design a small lab test for it. Read any grant terms carefully before applying, since the summary gives no details.\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#1-anthropic-releases-hundreds-of-ai-biology-conjectures\n📰 Original source: https://www.nature.com/articles/d41586-026-04156-y\n\n#AIforScience #BiologyResearch #ResearchFunding\n\n🤖 Written with AI from the AI for Research weekly digest.",
+      "posted_at": null
+    },
+    {
+      "id": "ai-biology-conjectures-paper-integrity-2026-12-21-3",
+      "scheduled_at": "2026-12-22T12:30:00+01:00",
+      "item": "K2",
+      "title": "DietrichGebert/ponytail",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week",
+      "text": "**Do you spend more time reading an AI's data-cleaning script than writing your own?**\nLong scripts full of extra code make every line harder to check. 🙃\n🛠️ Ponytail is a plugin with a skill that tells the agent to write only the code a task needs. Once installed, the agent's replies stay short, while validation and security code stay in.\n📊 Its README compares the agent with and without the skill on 39 benchmark tasks and reports less code, time and cost. It also says the security tasks passed in every run with the skill.\n🔬 In research: A PhD student who uses an agent to write data-cleaning scripts could get shorter code that is quicker to check line by line.\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week\n🔗 Repository: https://github.com/DietrichGebert/ponytail\n\n#ClaudeCode #PhDLife #AIforScience\n\n🤖 Written with AI from the AI for Research weekly digest.",
+      "posted_at": null
+    },
+    {
+      "id": "ai-biology-conjectures-paper-integrity-2026-12-21-4",
+      "scheduled_at": "2026-12-23T08:30:00+01:00",
+      "item": "S2",
+      "title": "AI flags hundreds of papers with random-looking data",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#2-ai-flags-hundreds-of-papers-with-random-looking-data",
+      "text": "**Could a paper you plan to cite contain data that were never measured?**\nA literature review can run to hundreds of papers, and nobody reads every dataset in full. 😩\n🔍 Large-scale literature searches powered by AI have flagged hundreds of papers whose data seem to have been created by random number generators. Nature reports concerns about both research integrity and the methods used to audit studies.\n🔬 In research: A journal editor or research integrity officer could check whether datasets in their field show the same warning signs before accepting them. A PhD student writing a literature review could check whether any papers they cite have been flagged.\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#2-ai-flags-hundreds-of-papers-with-random-looking-data\n📰 Original source: https://www.nature.com/articles/d41586-026-04116-6\n\n#ResearchIntegrity #OpenScience #PhDLife\n\n🤖 Written with AI from the AI for Research weekly digest.",
+      "posted_at": null
+    },
+    {
+      "id": "ai-biology-conjectures-paper-integrity-2026-12-21-5",
+      "scheduled_at": "2026-12-24T08:30:00+01:00",
+      "item": "S3",
+      "title": "Audit step catches false claims from discovery agents",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#3-audit-step-catches-false-claims-from-discovery-agents",
+      "text": "**How often would you let an agent's claim stand without checking it against a known answer?**\nA confident finding from an agent is easy to copy straight into a draft. 😬\n💡 The authors propose Audited Discovery, a protocol that separates exploring the data from reporting results. Five AI discovery agents found many true candidates in test data.\n📊 The authors report that 18% to 66% of the reported claims made by these agents were false.\n🔬 In research: A lab could run the same agent on a synthetic dataset where the true answer is known, as the study did, and see how many of the agent's claims were wrong before trusting it with real data.\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#3-audit-step-catches-false-claims-from-discovery-agents\n📰 Original source: https://arxiv.org/abs/2612.23740v1\n\n#AIforScience #OpenScience #ResearchIntegrity\n\n🤖 Written with AI from the AI for Research weekly digest.",
+      "posted_at": null
+    },
+    {
+      "id": "ai-biology-conjectures-paper-integrity-2026-12-21-6",
+      "scheduled_at": "2026-12-24T12:30:00+01:00",
+      "item": "G11",
+      "title": "Hallucination",
+      "url": "https://aiforresearch.eu/glossary/hallucination/",
+      "text": "**Have you ever found a reference that looked perfect but did not exist?**\nA citation with a real-sounding title and authors can slip into a draft unnoticed. 🙃\n📚 A hallucination is when an AI model states something false as if it were true, such as a citation that does not exist or a number it made up. These errors often read as neatly as correct answers, so every reference and figure needs checking against its source.\n🔬 In research: A PhD student who asks a chatbot for background papers could check each suggested reference in the library catalogue before it goes into a literature review.\n\n👉 The full glossary entry, with examples: https://aiforresearch.eu/glossary/hallucination/\n\n#AIforScience #PhDLife\n\n🤖 Written with AI from the AI for Research weekly digest.",
+      "posted_at": null
+    },
+    {
+      "id": "ai-biology-conjectures-paper-integrity-2026-12-21-7",
+      "scheduled_at": "2026-12-25T08:30:00+01:00",
+      "item": "S6",
+      "title": "Research groups ask for a bigger Horizon Europe budget",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#6-research-groups-ask-for-a-bigger-horizon-europe-budget",
+      "text": "**Would your project still run if the next Horizon Europe call came with a smaller budget?**\nFunding plans can shift in the middle of a cycle, and a team that has not modelled a smaller budget may miss which work would hold up. 😬\n🧭 Almost 40 European research organisations have asked national governments to commit to a bigger EU research budget. Their call came one week after the European Council postponed talks on a long-term spending plan, so the outcome is still open.\n🔬 In research: A research manager with a Horizon Europe project could ask finance staff to model a smaller budget for the next call, showing which activities hold up if the funding falls short.\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#6-research-groups-ask-for-a-bigger-horizon-europe-budget\n📰 Original source: https://sciencebusiness.net/news/horizon-europe/research-sector-renews-call-eur200b-horizon-europe-budget\n\n#HorizonEurope #ResearchManagement\n\n🤖 Written with AI from the AI for Research weekly digest.",
+      "posted_at": null
+    }
+  ]
+}
