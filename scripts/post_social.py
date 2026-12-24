@@ -31,6 +31,27 @@ MAX_LATE = dt.timedelta(hours=36)
 LITTLE_RESERVED = set("\\|{}@[]()<>#*_~")
 
 
+def unicode_bold(text: str) -> str:
+    """LinkedIn has no bold. Map ASCII letters and digits to Unicode sans-serif bold for **marked** parts."""
+    out = []
+    for c in text:
+        if "A" <= c <= "Z":
+            out.append(chr(0x1D5D4 + ord(c) - ord("A")))
+        elif "a" <= c <= "z":
+            out.append(chr(0x1D5EE + ord(c) - ord("a")))
+        elif "0" <= c <= "9":
+            out.append(chr(0x1D7EC + ord(c) - ord("0")))
+        else:
+            out.append(c)
+    return "".join(out)
+
+
+def linkedin_text(text: str) -> str:
+    """Queue text (with **bold** markers) -> what LinkedIn receives."""
+    text = re.sub(r"\*\*(.+?)\*\*", lambda m: unicode_bold(m.group(1)), text, flags=re.S)
+    return little_text(text)
+
+
 def little_text(text: str) -> str:
     """Escape reserved characters; turn standalone #Tags into LinkedIn hashtag templates."""
     escaped = "".join("\\" + c if c in LITTLE_RESERVED else c for c in text)
@@ -96,9 +117,9 @@ def main() -> int:
     if due is None:
         print("Nothing due.")
     elif args.dry_run:
-        print(f"Would send {due['id']} ({due['scheduled_at']}):\n\n{little_text(due['text'])}")
+        print(f"Would send {due['id']} ({due['scheduled_at']}):\n\n{linkedin_text(due['text'])}")
     else:
-        status = send({"test": False, "id": due["id"], "text": little_text(due["text"]), "url": due["url"], "title": due["title"]})
+        status = send({"test": False, "id": due["id"], "text": linkedin_text(due["text"]), "url": due["url"], "title": due["title"]})
         if status == 0:
             pass  # no webhook configured yet; keep the post for later
         elif 200 <= status < 300:

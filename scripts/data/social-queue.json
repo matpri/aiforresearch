@@ -69,6 +69,15 @@
       "text": "New guidelines propose how to run research that uses large language models as research subjects.\n\nOntrup, Aksoy and colleagues adapt standards from behavioural sciences and statistics. The aim is better reproducibility and conclusions you can trust.\n\nA psychology or economics team that runs survey-style tests on a chatbot could use the guidelines to plan its tests and report them, so colleagues can repeat them.\n\nFind the source and the full summary in this week's issue.\n\nhttps://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/?utm_source=linkedin&utm_medium=social&utm_campaign=weekly#8-guidelines-for-studies-that-use-llms-as-research-subjects\n\n#OpenScience #AIforScience\n\nWritten with AI from the AI for Research weekly digest.",
       "posted_at": null,
       "skipped": "holiday week, publishing starts with the next issue"
+    },
+    {
+      "id": "ponytail-v2",
+      "scheduled_at": "2026-12-24T19:38:56+00:00",
+      "item": "K2",
+      "title": "DietrichGebert/ponytail",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week",
+      "text": "**Has an AI assistant ever rewritten half your script when you only asked for one fix?**\n\nYou ask for one small change. You get 200 new lines, helper functions nobody asked for, and the bug you wanted fixed is still there. 😩\n\n🐴 Ponytail is a free plugin for Claude Code that tells the AI to write only the code the task needs. Input checks and security code stay in. The extras go.\n\n📊 Its README runs the agent with and without Ponytail on 39 tasks and reports less code, less time and lower cost.\n\n🔬 In research: you ask the AI to fix the date column in your survey data. With Ponytail you get the few lines that do that, short enough to check line by line before they touch your results.\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week\n🔗 Repository: https://github.com/DietrichGebert/ponytail\n\n#ClaudeCode #PhDLife #OpenScience\n\n🤖 Written with AI from the AI for Research weekly digest.",
+      "posted_at": null
     }
   ]
 }
