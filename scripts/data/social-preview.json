@@ -7,25 +7,25 @@
       "item": "I0",
       "title": "AI biology conjectures, flagged papers and Horizon Europe budget",
       "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/",
-      "text": "**Before an AI agent touches your data, do you know how often its claims are wrong?**\n\nMost of us find out only when a reviewer does. 😬\n\n📚 This week's issue opens with the finding you should not miss. Five AI discovery agents found many true candidates in test data, but 18% to 66% of their reported claims were false. The authors propose **Audited Discovery**, a protocol that keeps exploring the data separate from reporting results. Two more stories follow: a Nature report on papers flagged for random-looking data, and calls for a bigger Horizon Europe budget.\n\n🔬 In research: a lab could run its agent once on a synthetic dataset where the true answer is known, then count how many of its claims were wrong before trusting the next run.\n\n👉 Read this week's issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/\n\n#AIforScience #ResearchIntegrity #OpenScience\n\n🤖 Written with AI from the AI for Research weekly digest.",
+      "text": "**Do you know if your AI agent got your data right, or only sounded sure of itself?**\n\nAn agent can run a whole analysis in minutes, and the output looks tidy enough to pass on. 😬\n\n🧭 Read **This week's AI for Research issue** for the three stories that matter most. They cover Anthropic's hundreds of AI biology conjectures, which Nature describes as backed by computer evidence but not yet confirmed in experiments; hundreds of papers that AI has flagged for data that look randomly generated; and an audit protocol for AI discovery agents that separates exploring the data from reporting results.\n\n🔬 In research: before you use an agent on your data this week, run it once on a dataset where you already know the answer, log what it decided and check those decisions yourself.\n\n👉 Read this week's issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/\n\n#AIforScience #OpenScience\n\n🤖 Written with AI from the AI for Research weekly digest.",
       "card": {
         "template": "flow",
         "kicker": "This week's issue",
-        "heading": "Audited Discovery",
+        "heading": "Issue 6: AI in research",
         "number": "",
         "caption": "",
         "items": [
           {
             "label": "The problem",
-            "text": "AI agents report claims that are false"
+            "text": "Agent results can look right and still be wrong"
           },
           {
-            "label": "Audited Discovery",
-            "text": "Separates exploring data from reporting results"
+            "label": "Three stories",
+            "text": "Biology conjectures, flagged papers, agent audits"
           },
           {
-            "label": "The result",
-            "text": "18% to 66% of reported claims were false"
+            "label": "Try this",
+            "text": "Test the agent on data with a known answer first"
           }
         ]
       },
@@ -34,28 +34,28 @@
     {
       "id": "preview-ai-biology-conjectures-paper-integrity-2026-12-21-2",
       "scheduled_at": "2026-12-22T08:30:00+01:00",
-      "item": "S2",
-      "title": "AI flags hundreds of papers with random-looking data",
-      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#2-ai-flags-hundreds-of-papers-with-random-looking-data",
-      "text": "**Would you notice if a paper you cite had data made by a random number generator?**\n\nLiterature reviews take weeks, and a suspect paper can slip into your reference list unnoticed. 😬\n\n🔍 AI-powered literature searches have flagged hundreds of papers whose data seem to have been created by random number generators. Nature reports concerns about research integrity and about the methods used to audit studies. Editors can check datasets in their field for the same warning signs, and PhD students can check whether any papers they cite have been flagged.\n\n🔬 In research: a PhD student writing a literature review could check every cited paper against the flagged list before the chapter goes to their supervisor.\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#2-ai-flags-hundreds-of-papers-with-random-looking-data\n📰 Original source: https://www.nature.com/articles/d41586-026-04116-6\n\n#ResearchIntegrity #OpenScience\n\n🤖 Written with AI from the AI for Research weekly digest.",
+      "item": "S1",
+      "title": "Anthropic releases hundreds of AI biology conjectures",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#1-anthropic-releases-hundreds-of-ai-biology-conjectures",
+      "text": "**What do you do with hundreds of AI-generated biology ideas and no time to test them all?**\n\nMost of them will never reach a bench, and the ones that do need a clear test design. 🤯\n\n💡 Anthropic has released hundreds of **AI biology conjectures**. Nature describes them as insights backed by computer evidence but not yet confirmed in experiments.\n\n📊 Nature reports that Anthropic offers $100 million to scientists who test them.\n\n🔬 In research: a molecular biology group could choose one conjecture close to its own project and design a small lab test for it. Read any grant terms carefully before applying, since the summary gives no details.\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#1-anthropic-releases-hundreds-of-ai-biology-conjectures\n📰 Original source: https://www.nature.com/articles/d41586-026-04156-y\n\n#AIforScience #MolecularBiology\n\n🤖 Written with AI from the AI for Research weekly digest.",
       "card": {
         "template": "flow",
-        "kicker": "Open science & integrity",
-        "heading": "Flagged papers",
+        "kicker": "AI for science",
+        "heading": "Anthropic biology conjectures",
         "number": "",
         "caption": "",
         "items": [
           {
             "label": "The problem",
-            "text": "Papers with random-looking data slip through"
+            "text": "Hundreds of AI ideas and no time to test them all"
           },
           {
-            "label": "The flag",
-            "text": "AI literature searches find hundreds of them"
+            "label": "AI biology conjectures",
+            "text": "Backed by computer evidence, not yet confirmed in labs"
           },
           {
             "label": "Try this",
-            "text": "Check whether your cited papers were flagged"
+            "text": "Pick one close to your project and design a small test"
           }
         ]
       },
@@ -64,10 +64,174 @@
     {
       "id": "preview-ai-biology-conjectures-paper-integrity-2026-12-21-3",
       "scheduled_at": "2026-12-22T12:30:00+01:00",
+      "item": "K3",
+      "title": "erkamyaman/rust-anything",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week",
+      "text": "**Would you port your slow analysis code to a faster language if you could prove the results still match?**\n\nRewriting a slow function by hand risks quiet differences in the outputs, and nobody notices until a paper is out. 😬\n\n🛠️ **Rust Anything** records what a program does, replays the same inputs against a Rust version and shows where the two differ. It is a free command-line tool and runs with or without a coding agent. The README says it checks a Rust port against the original at every step and supports many languages, including Python, Java and Go. It also estimates the most a run could speed up before any porting starts.\n\n🔬 In research: a lab with an older Python analysis program that runs too slowly could port one function to Rust and confirm the outputs match the original.\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week\n🔗 Repository: https://github.com/erkamyaman/rust-anything\n\n#ClaudeCode #ReproducibleResearch\n\n🤖 Written with AI from the AI for Research weekly digest.",
+      "card": {
+        "template": "before_after",
+        "kicker": "Trending Claude Code skill",
+        "heading": "Rust Anything",
+        "number": "",
+        "caption": "",
+        "items": [
+          {
+            "label": "Before",
+            "text": "A hand-written port with no check that outputs match"
+          },
+          {
+            "label": "With Rust Anything",
+            "text": "Same inputs replayed, and every difference shown"
+          }
+        ]
+      },
+      "posted_at": null
+    },
+    {
+      "id": "preview-ai-biology-conjectures-paper-integrity-2026-12-21-4",
+      "scheduled_at": "2026-12-23T08:30:00+01:00",
+      "item": "S3",
+      "title": "Audit step catches false claims from discovery agents",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#3-audit-step-catches-false-claims-from-discovery-agents",
+      "text": "**If an AI agent reports ten findings, how many do you think are wrong?**\n\nThe findings sound precise, and checking each one takes time you may not have. 😩\n\n🛠️ Five AI discovery agents were tested on data where the answers were known. The authors propose **Audited Discovery**, a protocol that separates exploring the data from reporting results.\n\n📊 The authors found that many agents found true candidates in the test data, but 18% to 66% of their reported claims were false.\n\n🔬 In research: a lab could run the same agent on a synthetic dataset where the true answer is known, then count how many of its claims were wrong before trusting any real results.\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#3-audit-step-catches-false-claims-from-discovery-agents\n📰 Original source: https://arxiv.org/abs/2612.23740v1\n\n#AIforScience #ResearchIntegrity\n\n🤖 Written with AI from the AI for Research weekly digest.",
+      "card": {
+        "template": "number",
+        "kicker": "AI for science",
+        "heading": "Audited Discovery",
+        "number": "18–66%",
+        "caption": "Share of reported claims that were false",
+        "items": [
+          {
+            "label": "Practical tip",
+            "text": "Run the agent on data where the answer is known first"
+          }
+        ]
+      },
+      "posted_at": null
+    },
+    {
+      "id": "preview-ai-biology-conjectures-paper-integrity-2026-12-21-5",
+      "scheduled_at": "2026-12-23T12:30:00+01:00",
+      "item": "T2",
+      "title": "Hire your research assistant",
+      "url": "https://aiforresearch.eu/tools/hire-your-research-assistant/",
+      "text": "**Could you check every number in an AI literature summary before it goes into your draft?**\n\nAn AI summary can state a figure or finding that you cannot trace back to a source, and checking each one by hand is slow. 😬\n\n🔍 **Hire your research assistant** is a free Claude Code plugin made by AI for Research. Give it a topic and it returns an Excel workbook where every number and every finding has its source and the exact passage it came from, checked twice.\n\n🔬 In research: a PhD student writing a literature review could give it a topic, then open the workbook and check each finding against the passage it cites before it goes into the chapter.\n\n👉 How it works, explained simply: https://aiforresearch.eu/tools/hire-your-research-assistant/\n🔗 Repository: https://github.com/matpri/hire-your-research-assistant\n\n#PhDLife #ClaudeCode\n\n🤖 Written with AI from the AI for Research weekly digest.",
+      "card": {
+        "template": "flow",
+        "kicker": "Free tool on the site",
+        "heading": "Hire your research assistant",
+        "number": "",
+        "caption": "",
+        "items": [
+          {
+            "label": "The problem",
+            "text": "Findings in an AI summary that you cannot trace"
+          },
+          {
+            "label": "The tool",
+            "text": "Returns a workbook with a source and passage for each claim"
+          },
+          {
+            "label": "Try this",
+            "text": "Open the workbook and check each finding against its passage"
+          }
+        ]
+      },
+      "posted_at": null
+    },
+    {
+      "id": "preview-ai-biology-conjectures-paper-integrity-2026-12-21-6",
+      "scheduled_at": "2026-12-24T08:30:00+01:00",
+      "item": "S4",
+      "title": "OpenAI measures human oversight of AI research agents",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#4-openai-measures-human-oversight-of-ai-research-agents",
+      "text": "**Do you know how many of your AI agent's design choices you actually checked?**\n\nAn agent that designs experiments can make many small choices in one session, and most of them go unread. 🙃\n\n🔍 OpenAI tracked the decisions **Codex** made when designing experiments, and measured how often researchers could identify those decisions. A lab could log each design choice the agent makes and check how many a researcher catches on review. That gives the team a figure for how closely it is watching the agent.\n\n🔬 In research: a group that lets an agent set up its experiments can record each design choice and see which ones the team misses. That shows where the review step needs tightening.\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#4-openai-measures-human-oversight-of-ai-research-agents\n📰 Original source: https://openai.com/index/human-oversight-of-ai-research\n\n#ResearchIntegrity #AIforScience\n\n🤖 Written with AI from the AI for Research weekly digest.",
+      "card": {
+        "template": "before_after",
+        "kicker": "Human oversight",
+        "heading": "Codex design decisions",
+        "number": "",
+        "caption": "",
+        "items": [
+          {
+            "label": "The risk",
+            "text": "Design choices made by an agent go unread"
+          },
+          {
+            "label": "What to check",
+            "text": "Log each choice and count how many a researcher catches"
+          }
+        ]
+      },
+      "posted_at": null
+    },
+    {
+      "id": "preview-ai-biology-conjectures-paper-integrity-2026-12-21-7",
+      "scheduled_at": "2026-12-24T12:30:00+01:00",
+      "item": "K4",
+      "title": "TiElixir/blender-anything",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week",
+      "text": "**How do you measure a historic room or site properly when you cannot get a laser scanner?**\n\nA quick phone video looks useful, but the sizes in it are easy to trust too much. 🤯\n\n🗂️ **Blender-anything** is an agent skill that takes a phone video of a real place and rebuilds it in Blender at real size. It works out the camera path, scales the scene from known objects and labels each object as measured, estimated or guessed.\n\n📊 The README lists a solved camera path, sizes in metres and labels that show how sure each measurement is. It also shows a sample room rebuilt from a phone video.\n\n🔬 In research: a field archaeology or building-survey team could film a site on a phone and get a scaled 3D model to record it. The labels show which measurements need checking on site.\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week\n🔗 Repository: https://github.com/TiElixir/blender-anything\n\n#ClaudeCode #Archaeology\n\n🤖 Written with AI from the AI for Research weekly digest.",
+      "card": {
+        "template": "flow",
+        "kicker": "Trending Claude Code skill",
+        "heading": "Blender-anything",
+        "number": "",
+        "caption": "",
+        "items": [
+          {
+            "label": "The problem",
+            "text": "Phone video gives a rough view, not scaled measurements"
+          },
+          {
+            "label": "Blender-anything",
+            "text": "Rebuilds a site in Blender at real size from a phone video"
+          },
+          {
+            "label": "The result",
+            "text": "A scaled 3D model, with unsure measurements flagged"
+          }
+        ]
+      },
+      "posted_at": null
+    },
+    {
+      "id": "preview-ai-biology-conjectures-paper-integrity-2026-12-21-8",
+      "scheduled_at": "2026-12-25T08:30:00+01:00",
+      "item": "S8",
+      "title": "Guidelines for studies that use LLMs as research subjects",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#8-guidelines-for-studies-that-use-llms-as-research-subjects",
+      "text": "**Could a colleague repeat your chatbot tests tomorrow and get the same result?**\n\nWhen a study uses a language model as its subjects, the setup is easy to forget and hard to share. 😬\n\n🧭 Ontrup, Aksoy and colleagues propose **guidelines for LLM studies** that use large language models as research subjects. They adapt standards from behavioural sciences and statistics to improve reproducibility and the quality of conclusions.\n\n🔬 In research: a psychology or economics team that runs survey-style tests on a chatbot could use the guidelines to plan and report its tests, so colleagues can repeat them.\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#8-guidelines-for-studies-that-use-llms-as-research-subjects\n📰 Original source: https://www.nature.com/articles/s42256-026-01355-0\n\n#Reproducibility #OpenScience\n\n🤖 Written with AI from the AI for Research weekly digest.",
+      "card": {
+        "template": "flow",
+        "kicker": "Papers",
+        "heading": "Guidelines for LLM studies",
+        "number": "",
+        "caption": "",
+        "items": [
+          {
+            "label": "The problem",
+            "text": "Chatbot tests are hard to repeat and compare"
+          },
+          {
+            "label": "The guidelines",
+            "text": "Standards from behavioural science and statistics"
+          },
+          {
+            "label": "Try this",
+            "text": "Plan and report your tests so colleagues can repeat them"
+          }
+        ]
+      },
+      "posted_at": null
+    },
+    {
+      "id": "preview-ai-biology-conjectures-paper-integrity-2026-12-21-9",
+      "scheduled_at": "2026-12-25T12:30:00+01:00",
       "item": "K2",
       "title": "DietrichGebert/ponytail",
       "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week",
-      "text": "**Has an AI assistant ever rewritten half your script when you only asked for one fix?**\n\nYou wanted a small change to a data-cleaning script and got pages of code to check line by line. 🙃\n\n🛠️ **Ponytail** is a plugin with a skill that tells the agent to write only the code a task needs. Validation and security code stay in.\n\n📊 The README compares the agent with and without the skill on 39 benchmark tasks and reports less code, time and cost.\n\n🔬 In research: a PhD student who uses an agent to write data-cleaning scripts could get shorter scripts that are quicker to check.\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week\n🔗 Repository: https://github.com/DietrichGebert/ponytail\n\n#ClaudeCode #PhDLife\n\n🤖 Written with AI from the AI for Research weekly digest.",
+      "text": "**Do you spend more time reading an agent's script than you would have spent writing it?**\n\nLong scripts full of extra code are slow to check line by line before you trust a cleaning step. 😩\n\n🧹 **Ponytail** is a plugin with a skill that tells the agent to write only the code a task needs. Once installed, the agent's replies stay short, while validation and security code stay in.\n\n📊 The README compares the agent with and without the skill on 39 benchmark tasks and reports less code, time and cost.\n\n🔬 In research: a PhD student who uses an agent to write data-cleaning scripts could try it next week and get shorter scripts that are quicker to check.\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week\n🔗 Repository: https://github.com/DietrichGebert/ponytail\n\n#ClaudeCode #PhDLife\n\n🤖 Written with AI from the AI for Research weekly digest.",
       "card": {
         "template": "before_after",
         "kicker": "Trending Claude Code skill",
@@ -77,119 +241,11 @@
         "items": [
           {
             "label": "Before",
-            "text": "Long scripts with code the task did not need"
+            "text": "Long scripts with extra code that takes time to check"
           },
           {
             "label": "With Ponytail",
-            "text": "Only the code the task needs, checks kept in"
-          }
-        ]
-      },
-      "posted_at": null
-    },
-    {
-      "id": "preview-ai-biology-conjectures-paper-integrity-2026-12-21-4",
-      "scheduled_at": "2026-12-23T08:30:00+01:00",
-      "item": "S1",
-      "title": "Anthropic releases hundreds of AI biology conjectures",
-      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#1-anthropic-releases-hundreds-of-ai-biology-conjectures",
-      "text": "**What would you do with $100 million for testing someone else's idea?**\n\nThat is the offer Anthropic has made to scientists who test its AI biology conjectures. 🤯\n\n🧪 Anthropic has released hundreds of AI-generated biology conjectures. Nature describes them as insights backed by computer evidence but not yet confirmed in experiments. The $100 million is offered to scientists who test them, so the money depends on the lab doing the experiments.\n\n🔬 In research: a molecular biology group could pick the one conjecture closest to its own project and design a small lab test for it. Read any grant terms carefully before applying, since the summary gives no details.\n\nWhich open question in your field would you test first?\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#1-anthropic-releases-hundreds-of-ai-biology-conjectures\n📰 Original source: https://www.nature.com/articles/d41586-026-04156-y\n\n#AIforScience #ResearchFunding\n\n🤖 Written with AI from the AI for Research weekly digest.",
-      "card": {
-        "template": "number",
-        "kicker": "AI for science",
-        "heading": "AI biology conjectures",
-        "number": "$100 million",
-        "caption": "Offered to scientists who test the conjectures",
-        "items": [
-          {
-            "label": "Practical tip",
-            "text": "Read grant terms carefully before applying"
-          }
-        ]
-      },
-      "posted_at": null
-    },
-    {
-      "id": "preview-ai-biology-conjectures-paper-integrity-2026-12-21-5",
-      "scheduled_at": "2026-12-24T08:30:00+01:00",
-      "item": "S4",
-      "title": "OpenAI measures human oversight of AI research agents",
-      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#4-openai-measures-human-oversight-of-ai-research-agents",
-      "text": "**How many of an AI agent's experiment design choices would you actually catch on review?**\n\nAn agent can change how an experiment is designed, and you may not notice each change. 😬\n\n🔍 OpenAI tracked the decisions **Codex** made when designing experiments. It also measured how often researchers could identify those decisions, which gives a figure for how closely people were watching.\n\n🔬 In research: a lab that lets an AI agent design experiments could log each design choice the agent makes and check how many a researcher catches on review.\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#4-openai-measures-human-oversight-of-ai-research-agents\n📰 Original source: https://openai.com/index/human-oversight-of-ai-research\n\n#AIforScience #ResearchIntegrity\n\n🤖 Written with AI from the AI for Research weekly digest.",
-      "card": {
-        "template": "flow",
-        "kicker": "AI for science",
-        "heading": "Codex oversight",
-        "number": "",
-        "caption": "",
-        "items": [
-          {
-            "label": "The problem",
-            "text": "Agent design choices can go unnoticed"
-          },
-          {
-            "label": "Codex",
-            "text": "Its design decisions were tracked by OpenAI"
-          },
-          {
-            "label": "Try this",
-            "text": "Log each choice and count what you catch"
-          }
-        ]
-      },
-      "posted_at": null
-    },
-    {
-      "id": "preview-ai-biology-conjectures-paper-integrity-2026-12-21-6",
-      "scheduled_at": "2026-12-24T12:30:00+01:00",
-      "item": "G11",
-      "title": "Hallucination",
-      "url": "https://aiforresearch.eu/glossary/hallucination/",
-      "text": "**Has an AI model ever given you a citation that looked perfect and did not exist?**\n\nA reference can have plausible authors and a plausible title and still be made up. 😬\n\n💡 **Hallucination** is the name for when an AI model states something false as if it were true, such as a citation that does not exist or a number it made up.\n\n🔬 In research: a PhD student who asks a chatbot for sources for a literature review could open each one in a database before adding it to the bibliography.\n\n👉 The full glossary entry, with examples: https://aiforresearch.eu/glossary/hallucination/\n\n#PhDLife #AIforScience\n\n🤖 Written with AI from the AI for Research weekly digest.",
-      "card": {
-        "template": "before_after",
-        "kicker": "Glossary",
-        "heading": "Hallucination",
-        "number": "",
-        "caption": "",
-        "items": [
-          {
-            "label": "The risk",
-            "text": "A citation or number that is not real"
-          },
-          {
-            "label": "What to check",
-            "text": "Every reference against its source"
-          }
-        ]
-      },
-      "posted_at": null
-    },
-    {
-      "id": "preview-ai-biology-conjectures-paper-integrity-2026-12-21-7",
-      "scheduled_at": "2026-12-25T08:30:00+01:00",
-      "item": "K3",
-      "title": "erkamyaman/rust-anything",
-      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week",
-      "text": "**Is your analysis script so slow that you have stopped running it on the full dataset?**\n\n😩 Many groups keep an older Python program running for hours because rewriting it feels risky.\n\n🧪 **Rust Anything** records what a program does, replays the same inputs against a Rust version and shows where the two differ. It is a free command-line tool and runs with or without a coding agent.\n\n📊 The README says it checks a Rust port against the original at every step and supports many languages, including Python, Java and Go.\n\n🔬 In research: a lab with a slow Python analysis could port one function to Rust and confirm the outputs match the original.\n\nWhich slow script in your group would you test first?\n\n👉 More in this week's AI for Research issue: https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week\n🔗 Repository: https://github.com/erkamyaman/rust-anything\n\n#ReproducibleResearch #AIforScience\n\n🤖 Written with AI from the AI for Research weekly digest.",
-      "card": {
-        "template": "flow",
-        "kicker": "Trending Claude Code skill",
-        "heading": "Rust Anything",
-        "number": "",
-        "caption": "",
-        "items": [
-          {
-            "label": "The problem",
-            "text": "A slow Python analysis program"
-          },
-          {
-            "label": "Rust Anything",
-            "text": "Replays the same inputs on a Rust port"
-          },
-          {
-            "label": "Try this",
-            "text": "Check that outputs match the original"
+            "text": "Only the code the task needs, with validation kept in"
           }
         ]
       },
