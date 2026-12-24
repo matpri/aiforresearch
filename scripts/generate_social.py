@@ -305,7 +305,8 @@ def compose(p: Post, item: dict) -> str:
 
 def tidy_post(text: str) -> str:
     """gn.tidy() collapses newlines; keep paragraph breaks for LinkedIn."""
-    paras = [gn.tidy(p) for p in re.split(r"\n\s*\n", text.strip()) if p.strip()]
+    # Every line of the model's text becomes its own paragraph: blank lines read better on LinkedIn.
+    paras = [gn.tidy(p) for p in re.split(r"\n+", text.strip()) if p.strip()]
     return "\n\n".join(paras)
 
 
