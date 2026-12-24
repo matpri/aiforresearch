@@ -50,7 +50,7 @@ const schema = graph(
   breadcrumbs(crumbs),
 );
 ---
-<BaseLayout title={`${d.name}: ${d.kind.toLowerCase()} for researchers`} description={d.description} schema={schema}>
+<BaseLayout title={d.seoTitle ?? `${d.name}: free ${d.kind} for researchers`} description={d.description} schema={schema}>
   <article>
     <header class="article-head">
       <div class="container--narrow">

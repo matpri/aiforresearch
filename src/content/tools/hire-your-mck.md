@@ -2,6 +2,7 @@
 name: "hire-your-mck"
 summary: "Turns your research, or just the decision you face, into a consulting-style slide deck with editable charts and an Excel workbook that gives a source for every number."
 description: "hire-your-mck is a free Claude skill and plugin that builds consulting-style PowerPoint decks with a source for every number. What it does and how researchers can use it."
+seoTitle: "hire-your-mck: free Claude skill for consulting-style decks"
 kind: "Claude skill and plugin"
 byUs: false
 author: "brianlee0113"

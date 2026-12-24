@@ -23,6 +23,7 @@ const tools = defineCollection({
     name: z.string(),
     summary: z.string().max(220),
     description: z.string().max(170),
+    seoTitle: z.string().max(65).optional(),
     kind: z.enum(['Claude Code plugin', 'Claude Code skill', 'Claude skill and plugin', 'MCP server', 'App']),
     byUs: z.boolean(),
     author: z.string(),
