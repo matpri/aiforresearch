@@ -1,0 +1,68 @@
+{
+  "issue": "ai-biology-conjectures-paper-integrity-2026-12-21",
+  "posts": [
+    {
+      "id": "ai-biology-conjectures-paper-integrity-2026-12-21-1",
+      "scheduled_at": "2026-12-21T12:30:00+01:00",
+      "item": "I0",
+      "title": "AI biology conjectures, flagged papers and Horizon Europe budget",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/",
+      "text": "Issue 6 of the weekly digest is out, and it opens with AI-generated biology conjectures, papers flagged for random-looking data and a call for a bigger EU research budget.\n\nNature describes Anthropic's AI biology conjectures as insights backed by computer evidence but not yet confirmed in experiments. The issue also covers an audit protocol for AI discovery agents.\n\nThe takeaway is practical. Before you use an AI agent on your data this week, run it once on a dataset where you already know the answer. Log what it decided and check those decisions yourself.\n\nFour Claude Code skills close the issue. Everything is in this week's issue on the site.\n\nhttps://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/?utm_source=linkedin&utm_medium=social&utm_campaign=weekly\n\n#AIforScience #OpenScience\n\nWritten with AI from the AI for Research weekly digest.",
+      "posted_at": null
+    },
+    {
+      "id": "ai-biology-conjectures-paper-integrity-2026-12-21-2",
+      "scheduled_at": "2026-12-22T08:30:00+01:00",
+      "item": "S1",
+      "title": "Anthropic releases hundreds of AI biology conjectures",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#1-anthropic-releases-hundreds-of-ai-biology-conjectures",
+      "text": "Anthropic has released hundreds of AI-generated biology conjectures, and it offers $100 million to scientists who test them.\n\nNature calls them insights backed by computer evidence. They are not yet confirmed in experiments, so treat them as hypotheses rather than findings.\n\nA molecular biology group could pick one conjecture close to its own project and design a small lab test for it.\n\nThe summary gives no details of the grant terms, so read them carefully before you apply. The source and the rest of the story are in this week's issue.\n\nhttps://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/?utm_source=linkedin&utm_medium=social&utm_campaign=weekly#1-anthropic-releases-hundreds-of-ai-biology-conjectures\n\n#AIforScience #MolecularBiology\n\nWritten with AI from the AI for Research weekly digest.",
+      "posted_at": null
+    },
+    {
+      "id": "ai-biology-conjectures-paper-integrity-2026-12-21-3",
+      "scheduled_at": "2026-12-22T12:30:00+01:00",
+      "item": "K2",
+      "title": "DietrichGebert/ponytail",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#trending-claude-code-skills-this-week",
+      "text": "A Claude Code plugin called ponytail tells the agent to write only the code a task needs.\n\nClaude Code is Anthropic's agent that edits files and runs commands in a folder on your computer. A plugin is a package that installs skills, which are sets of instructions that teach Claude a task.\n\nThe README compares the agent with and without the skill on 39 benchmark tasks. It reports less code, time and cost, and says the security tasks passed in every run with the skill. Validation and security code stay in.\n\nA PhD student who uses an agent to write data-cleaning scripts could get shorter scripts that are quicker to check line by line. Find the full skill details in this week's issue.\n\nhttps://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/?utm_source=linkedin&utm_medium=social&utm_campaign=weekly#trending-claude-code-skills-this-week\n\n#ClaudeCode #PhDLife\n\nWritten with AI from the AI for Research weekly digest.",
+      "posted_at": null
+    },
+    {
+      "id": "ai-biology-conjectures-paper-integrity-2026-12-21-4",
+      "scheduled_at": "2026-12-23T08:30:00+01:00",
+      "item": "S3",
+      "title": "Audit step catches false claims from discovery agents",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#3-audit-step-catches-false-claims-from-discovery-agents",
+      "text": "In one test, the claims made by AI discovery agents were 18% to 66% false.\n\nFive agents found many true candidates in the test data. The authors propose Audited Discovery, a protocol that separates exploring the data from reporting results.\n\nA lab could run the same agent on a synthetic dataset where the true answer is known, as the study did. It then sees how many of the agent's claims were wrong before trusting any real result.\n\nThe paper and the details of the protocol are in this week's issue on the site.\n\nhttps://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/?utm_source=linkedin&utm_medium=social&utm_campaign=weekly#3-audit-step-catches-false-claims-from-discovery-agents\n\n#AIforScience #OpenScience\n\nWritten with AI from the AI for Research weekly digest.",
+      "posted_at": null
+    },
+    {
+      "id": "ai-biology-conjectures-paper-integrity-2026-12-21-5",
+      "scheduled_at": "2026-12-24T08:30:00+01:00",
+      "item": "S2",
+      "title": "AI flags hundreds of papers with random-looking data",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#2-ai-flags-hundreds-of-papers-with-random-looking-data",
+      "text": "AI literature searches have flagged hundreds of papers whose data appear to have come from random number generators.\n\nNature reports concerns about research integrity and about the methods used to audit studies. Both matter if your field relies on published datasets.\n\nA journal editor or research integrity officer could check whether datasets in their field show the same warning signs before accepting them.\n\nA PhD student writing a literature review could check whether any papers they cite have been flagged. Read the full report through this week's issue.\n\nhttps://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/?utm_source=linkedin&utm_medium=social&utm_campaign=weekly#2-ai-flags-hundreds-of-papers-with-random-looking-data\n\n#ResearchIntegrity #OpenScience\n\nWritten with AI from the AI for Research weekly digest.",
+      "posted_at": null
+    },
+    {
+      "id": "ai-biology-conjectures-paper-integrity-2026-12-21-6",
+      "scheduled_at": "2026-12-24T12:30:00+01:00",
+      "item": "G11",
+      "title": "Hallucination",
+      "url": "https://aiforresearch.eu/glossary/hallucination/",
+      "text": "When an AI model states something false as if it were true, researchers call it a hallucination.\n\nA typical case is a citation that does not exist or a number the model made up. The audit study on discovery agents found that 18% to 66% of their reported claims were false, which shows why checking matters.\n\nCheck every reference an AI gives you against the original paper before it goes into a draft or a grant application.\n\nThe glossary entry and the related story are in this week's issue on the site.\n\nhttps://aiforresearch.eu/glossary/hallucination/?utm_source=linkedin&utm_medium=social&utm_campaign=weekly\n\n#AIforScience #PhDLife\n\nWritten with AI from the AI for Research weekly digest.",
+      "posted_at": null
+    },
+    {
+      "id": "ai-biology-conjectures-paper-integrity-2026-12-21-7",
+      "scheduled_at": "2026-12-25T08:30:00+01:00",
+      "item": "S8",
+      "title": "Guidelines for studies that use LLMs as research subjects",
+      "url": "https://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/#8-guidelines-for-studies-that-use-llms-as-research-subjects",
+      "text": "New guidelines propose how to run research that uses large language models as research subjects.\n\nOntrup, Aksoy and colleagues adapt standards from behavioural sciences and statistics. The aim is better reproducibility and conclusions you can trust.\n\nA psychology or economics team that runs survey-style tests on a chatbot could use the guidelines to plan its tests and report them, so colleagues can repeat them.\n\nFind the source and the full summary in this week's issue.\n\nhttps://aiforresearch.eu/news/ai-biology-conjectures-paper-integrity-2026-12-21/?utm_source=linkedin&utm_medium=social&utm_campaign=weekly#8-guidelines-for-studies-that-use-llms-as-research-subjects\n\n#OpenScience #AIforScience\n\nWritten with AI from the AI for Research weekly digest.",
+      "posted_at": null
+    }
+  ]
+}
