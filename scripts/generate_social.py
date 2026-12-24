@@ -37,7 +37,7 @@ QUEUE_FILE = ROOT / "scripts" / "data" / "social-queue.json"
 SITE = "https://aiforresearch.eu"
 ROME = ZoneInfo("Europe/Rome")
 AI_LABEL = "Written with AI from the AI for Research weekly digest."
-MIN_CHARS, MAX_CHARS = 350, 1300
+MIN_CHARS, MAX_CHARS = 380, 1150
 
 # Weekly plan, Europe/Rome time. day: 0 = Monday. kind = which IDs the slot may use.
 SLOTS = [
@@ -52,20 +52,28 @@ SLOTS = [
 
 SYSTEM_PROMPT = """You write the LinkedIn posts of "AI for Research", a page that follows a free weekly digest of AI news for researchers (aiforresearch.eu). The readers are scientists, PhD students, research managers and grant writers, mostly in Europe, and most are not AI specialists.
 
-Each post takes one item from this week's material and makes a researcher want to read more on the site. You write like a thoughtful colleague sharing something useful at the coffee machine, not like a marketer.
+Each post takes one item from this week's material. The goal is engagement: a researcher recognises a problem they have, sees how it can be solved, and clicks through to the site.
 
-## Each post
-- First line: a plain, concrete sentence that makes a researcher stop scrolling. It must be true and specific to the item. LinkedIn cuts posts after about 200 characters, so the first two lines must carry the point. No clickbait, no questions as the first line, no "Big news".
-- Then 2 to 4 very short paragraphs (one or two sentences each): what it is, in plain words, and one concrete example of how a researcher could use it or what they should check. Frame the example as a possibility ("A hydrology group could..."), never as a fact about the product.
-- Explain any technical term in a few words. If the item is a skill or plugin, say in one clause what that means (a skill is a set of instructions that teaches Claude a task; a plugin is a package that installs skills and other parts).
-- Use only facts given for the item. Do not add numbers, names, dates or claims that are not in the material. Do not write star counts.
-- Do not write links, URLs, hashtags or a sign-off; the script adds the link, 2 or 3 hashtags you choose, and an AI label.
-- End with one short line that points to the site, such as "The full story and the source are in this week's issue." Vary it from post to post.
-- 400 to 1100 characters. No emojis. No bullet lists longer than three items. British English.
+## Structure of every post (follow it)
+1. **Hook**, on its own line and wrapped in double asterisks so it shows in bold: one sentence that names the problem the item solves, in the reader's own experience. A short question is fine here ("Has an AI assistant ever rewritten half your script when you only asked for one fix?"). It must be true to the item, never clickbait.
+2. One or two short sentences that make the problem concrete, as it happens in daily research work. You may end this line with one emoji that fits the feeling (😩, 🤯, 😬, 🙃).
+3. The solution: what the item is and what it does, in plain words. Start this paragraph with one fitting emoji (🐴, 🛠️, 🧪, 📚, 🔍, 🧭, 💡, 🗂️...). Do not explain what Claude Code, a skill or a plugin is.
+4. If the material has a concrete result or number, one line starting with 📊 that states it, attributed ("Its README reports...", "The authors found..."). Skip it if there is nothing concrete.
+5. One line starting with "🔬 In research:" and a concrete example: a specific researcher, a specific task, what changes for them. Framed as a possibility.
+Nothing after that: the script adds the links, the hashtags and the AI label.
+
+For policy or funding news, the "problem" is what a research team risks missing, and the "solution" is what to check or do.
+
+## Rules
+- Simple words, short sentences, straight to the point. 450 to 1000 characters.
+- Use only facts given for the item. Do not add numbers, names, dates or claims that are not in the material. Never write star counts.
+- 3 to 5 emojis in total, as described above. No other formatting except the one bold hook.
+- No links, URLs, hashtags or sign-off in the text.
+- Each post must sound different from the others: vary the hook and the wording.
+- British English.
 
 ## Voice (strict)
-Short sentences, active voice, concrete nouns. Talk to the reader as "you". Never praise the item ("impressive", "exciting", "powerful"). Each post must sound different from the others: vary the first line and the structure.
-Banned: em dashes (—), spaced en dashes, exclamation marks, rhetorical questions, "not just X but Y", "Here's the thing", "Let that sink in", "game-changer", "delve", "leverage", "unlock", "revolutionize", "landscape", "crucial", "pivotal", "seamless", "robust", "cutting-edge", "in today's", "dive into", "imagine", "excited to share", "thrilled".
+Talk to the reader as "you". Never praise the item ("impressive", "exciting", "powerful"). No em dashes (—), no spaced en dashes, no exclamation marks, no "not just X but Y", no "Here's the thing", "Let that sink in", "game-changer", "delve", "leverage", "unlock", "revolutionize", "landscape", "crucial", "pivotal", "seamless", "robust", "cutting-edge", "in today's", "dive into", "imagine", "excited to share", "thrilled".
 
 ## Output
 One post per slot, in slot order. For each: the slot number, the ID of the item you chose (it must match the slot's allowed kinds), the post text, and 2 or 3 hashtags without the # sign (e.g. AIforScience, PhDLife, HorizonEurope, ClaudeCode, OpenScience, ResearchIntegrity). Never use the same item twice. Prefer the stories most useful to a broad research audience for story slots."""
@@ -128,6 +136,11 @@ def field(block: str, label: str) -> str:
     return m.group(1).strip() if m else ""
 
 
+def link_in(block: str, label: str) -> str:
+    m = re.search(rf"^{re.escape(label)}:\s*\[[^\]]*\]\((https?://[^)\s]+)\)", block, re.M)
+    return m.group(1) if m else ""
+
+
 def build_items(issue_path: Path, meta: dict, body: str) -> dict[str, dict]:
     slug = issue_path.stem
     issue_url = f"{SITE}/news/{slug}/"
@@ -147,6 +160,7 @@ def build_items(issue_path: Path, meta: dict, body: str) -> dict[str, dict]:
         summary = next((p for p in paras if not p.startswith(("*", "Source:"))), "")
         items[f"S{i}"] = {
             "kind": "story", "title": title, "url": f"{issue_url}#{heading_slug(heading)}",
+            "extra": ("📰 Original source", link_in(block, "Source")),
             "facts": f"{title}. {meta_line.replace('*', '')} {summary} Possible use: {field(block, 'Try it in your research')}",
         }
     skills = re.split(r"^### ", section(body, "Trending Claude Code skills this week"), flags=re.M)[1:]
@@ -155,6 +169,7 @@ def build_items(issue_path: Path, meta: dict, body: str) -> dict[str, dict]:
         why = re.sub(r"\s*\([^)]*stars?[^)]*\)\s*\.?$", "", field(block, "Why it is trending"))
         items[f"K{i}"] = {
             "kind": "skill", "title": name, "url": f"{issue_url}#trending-claude-code-skills-this-week",
+            "extra": ("🔗 Repository", link_in(block, "Repository") or f"https://github.com/{name}"),
             "facts": f"GitHub repository {name}, a Claude Code skill or plugin trending this week. What it does: {field(block, 'What it does')} Why people look at it: {why} Possible use in research: {field(block, 'Use it in research')}",
         }
     for i, f in enumerate(sorted(TOOLS_DIR.glob("*.md*")), 1):
@@ -162,6 +177,7 @@ def build_items(issue_path: Path, meta: dict, body: str) -> dict[str, dict]:
         by = "made by AI for Research" if m.get("byUs") == "true" else f"made by {m.get('author')}, not by AI for Research"
         items[f"T{i}"] = {
             "kind": "tool", "title": m.get("name", f.stem), "url": f"{SITE}/tools/{f.stem}/",
+            "extra": ("🔗 Repository", m.get("repo", "")),
             "facts": f"Free tool on the site: {m.get('name')}, a {m.get('kind')}, {by}. {m.get('summary')}",
         }
     for i, f in enumerate(sorted(GLOSSARY_DIR.glob("*.md")), 1):
@@ -224,9 +240,11 @@ def check(plan: Plan, items: dict[str, dict], slots: list[dict]) -> list[str]:
         seen.add(p.item_id)
         n = len(p.text)
         if not MIN_CHARS <= n <= MAX_CHARS:
-            problems.append(f"slot {p.slot}: {n} characters (write 400 to 1100)")
+            problems.append(f"slot {p.slot}: {n} characters (write 450 to 1000)")
         if re.search(r"https?://|www\.", p.text):
             problems.append(f"slot {p.slot}: contains a link (the script adds it)")
+        if not p.text.lstrip().startswith("**") or p.text.count("**") != 2:
+            problems.append(f"slot {p.slot}: start with the hook in **bold** and use bold only there")
         if "#" in p.text:
             problems.append(f"slot {p.slot}: contains a hashtag in the text")
         if gn.STAR_COUNT.search(p.text):
@@ -265,11 +283,24 @@ def call_model(prompt: str, feedback: str | None = None) -> Plan:
     return response.parsed_output
 
 
+READ_MORE = {
+    "issue": "👉 Read this week's issue",
+    "story": "👉 More in this week's AI for Research issue",
+    "skill": "👉 More in this week's AI for Research issue",
+    "tool": "👉 How it works, explained simply",
+    "glossary": "👉 The full glossary entry, with examples",
+}
+
+
 def compose(p: Post, item: dict) -> str:
     text = tidy_post(p.text)
-    url = item["url"]  # no tracking parameters: their underscores are markup in LinkedIn's little text
+    links = [f"{READ_MORE.get(item['kind'], '👉 Read more')}: {item['url']}"]
+    label, extra = item.get("extra", ("", ""))
+    if extra:
+        links.append(f"{label}: {extra}")
     tags = " ".join("#" + re.sub(r"[^A-Za-z0-9]", "", t) for t in p.hashtags[:3] if t.strip())
-    return f"{text}\n\n{url}\n\n{tags}\n\n{AI_LABEL}".replace("\n\n\n\n", "\n\n")
+    parts = [text, "\n".join(links), tags, f"🤖 {AI_LABEL}"]
+    return "\n\n".join(x for x in parts if x)
 
 
 def tidy_post(text: str) -> str:
@@ -286,6 +317,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--preview", action="store_true", help="write to social-preview.json; never published")
     args = ap.parse_args()
 
     found = latest_issue()
@@ -297,6 +329,7 @@ def main() -> int:
     if not args.force and dt.datetime.now(dt.timezone.utc) - pub > dt.timedelta(days=3):
         print(f"Newest issue ({path.name}) is older than 3 days; no posts generated.", file=sys.stderr)
         return 0
+    out_file = QUEUE_FILE.with_name("social-preview.json") if args.preview else QUEUE_FILE
     if QUEUE_FILE.exists() and not args.force:
         old = json.loads(QUEUE_FILE.read_text(encoding="utf-8"))
         if old.get("issue") == path.stem:
@@ -339,9 +372,9 @@ def main() -> int:
     if not posts:
         print("No usable posts.", file=sys.stderr)
         return 1
-    QUEUE_FILE.parent.mkdir(parents=True, exist_ok=True)
-    QUEUE_FILE.write_text(json.dumps({"issue": path.stem, "posts": posts}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {len(posts)} posts to {QUEUE_FILE.relative_to(ROOT)}", file=sys.stderr)
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    out_file.write_text(json.dumps({"issue": path.stem, "posts": posts}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {len(posts)} posts to {out_file.relative_to(ROOT)}", file=sys.stderr)
     return 0
 
 
